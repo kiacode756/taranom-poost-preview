@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+config/config.php
+storage/logs/*
+*.log
+!storage/logs/.gitkeep
+!storage/logs/.htaccess
+*.zip
+*.sql.gz
+.DS_Store

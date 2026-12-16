@@ -1,0 +1,23 @@
+# Private configuration and environment secrets
+/config/config.php
+/.env
+/.env.*
+!/.env.example
+
+# Runtime logs
+*.log
+/storage/logs/*
+!/storage/logs/.gitkeep
+!/storage/logs/.htaccess
+
+# Uploaded product images are included in this private preview repository.
+# New uploads can be committed explicitly when the preview content changes.
+/uploads/products/*
+!/uploads/products/.gitkeep
+!/uploads/products/*.jpg
+!/uploads/products/*.jpeg
+!/uploads/products/*.png
+!/uploads/products/*.webp
+
+# Local-only customer diagnostic query
+/database/diagnostics/check-customer-orders.sql

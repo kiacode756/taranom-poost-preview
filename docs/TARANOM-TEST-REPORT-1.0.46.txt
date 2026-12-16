@@ -1,0 +1,32 @@
+Taranom Poost 1.0.46 — Test Report
+==================================
+
+Scope:
+- Atomic admin order status updates and inventory/coupon release.
+- Preventing cancelled orders from being reopened without new reservations.
+- Regression checks for the complete reconstructed 1.0.45 codebase.
+
+Passed:
+- PHP syntax: 86 PHP files checked; no syntax errors.
+- Project test runner: tests/lint.sh passed.
+- JavaScript syntax: node --check assets/js/app.js passed.
+- Existing JavaScript money-input and admin-theme checks passed.
+- Existing checkout, inventory guard, payment callback, price-lock, shipping receipt,
+  Remember Me, authentication, rate limiting, deployment-readiness and storefront tests passed.
+- New atomic order-cancellation static checks: 8/8 passed.
+- ZIP package integrity verified.
+- config/config.php and production secrets are not included.
+
+Database migration:
+- None required.
+
+Not performed:
+- Live Laragon/MySQL browser test on the user's machine.
+- Real concurrent database-session race test.
+- Live payment or payment-provider callback test.
+- Production hosting, SSL, cron, and email delivery test.
+
+Important:
+- Do not use a real payment for testing this update.
+- A dedicated local-only order/payment test path must be prepared before the full
+  order lifecycle can be tested without connecting a real payment provider.

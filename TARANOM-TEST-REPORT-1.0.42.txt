@@ -1,0 +1,19 @@
+Taranom Poost 1.0.42 — Test Report
+
+Change:
+- Removed slide-dot navigation from the home-page HTML and JavaScript.
+- Added a CSS fallback to hide old/cached dot navigation markup.
+- Raised banner CTA controls by 16px on desktop and 9px on mobile.
+- Preserved subtle previous/next arrows and the slide autoplay/arrow navigation.
+- Bumped public asset cache keys and release version to 1.0.42.
+
+Validation:
+- PHP syntax checks: 77 files passed.
+- Project test runner: tests/lint.sh passed in the reconstructed current project.
+- Hero banner controls regression: 11/11 assertions passed.
+- JavaScript syntax: passed via node --check in tests/lint.sh.
+- Existing regression suites: passed.
+- Update ZIP integrity: checked.
+
+Not performed:
+- Live visual test in the user's Firefox/Laragon browser.

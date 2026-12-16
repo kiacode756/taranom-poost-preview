@@ -1,0 +1,24 @@
+Taranom Poost 1.0.48 — Test Report
+
+Scope:
+- Corrected 24-hour product discount renewal behavior during admin edits.
+- Corrected misleading success messages.
+- Clarified active, expired, and missing expiry states on the product edit form.
+- No database schema change.
+
+Automated validation:
+- PHP syntax: 91 files passed.
+- JavaScript syntax: node --check assets/js/app.js passed.
+- Project test runner: tests/lint.sh passed.
+- 28 PHP test scripts were invoked by the project runner.
+- New discount renewal behavior test: 6/6 assertions passed against the actual AdminController helper.
+- New discount renewal UI/static test: 8/8 assertions passed.
+- Existing 24-hour deals, cart/inventory, checkout, payment safety, Remember Me, authentication, deployment, banners, and storefront regression tests passed.
+- ZIP integrity verified after packaging.
+- config/config.php and credentials are not included.
+
+Database migration: none required.
+
+Not performed:
+- Live edit/save test against the user's Laragon/MySQL database.
+- Live browser test in the user's Firefox session.

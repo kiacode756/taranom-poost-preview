@@ -1,0 +1,27 @@
+Taranom Poost v1.0.27 — Test Report
+==================================
+
+Hero banner visual regression checks: 9/9 PASS
+Hero slide management/static integration checks: 13/13 PASS
+Compact red deals regression checks: 9/9 PASS
+All PHP test scripts in tests/*.php: PASS
+PHP syntax checks: 62 files PASS
+JavaScript syntax (node --check assets/js/app.js): PASS
+Money input JavaScript checks: PASS
+Admin theme JavaScript checks: PASS
+
+Changes:
+- Removed broad cream-white hero image wash; retained only subtle lower shade.
+- Moved slide copy into compact translucent panel.
+- Standardized CTA dimensions and hover/focus styles.
+- Adjusted mobile copy panel sizing.
+- Changed admin image preview to 16:5 to match the hero banner ratio.
+- Bumped public/admin CSS cache versions to 1.0.27.
+
+No database schema changes or migrations.
+
+Not performed:
+- Real browser screenshot comparison using the user's exact uploaded test banner.
+- Live Firefox/Android/iOS visual verification.
+
+Recommended image ratio: 16:5 (e.g. 1600x500). Other ratios are accepted but may be cropped by object-fit: cover.

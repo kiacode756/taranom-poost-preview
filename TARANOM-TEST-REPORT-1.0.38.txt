@@ -1,0 +1,23 @@
+Taranom Poost 1.0.38 — Test Report
+=================================
+
+Changes:
+- Replaced PHP mail() password-reset delivery with authenticated SMTP.
+- Added Gmail SMTP support using smtp.gmail.com:587 + STARTTLS + AUTH LOGIN.
+- Added certificate/peer verification, bounded timeout, UTF-8 encoded subject/body, and configuration validation.
+- Reads sender, Gmail username and App Password from private config/config.php; no secret is included in source or update archives.
+- Updated release/cache key to 1.0.38.
+
+Automated validation:
+- PHP syntax checks: PASS across project PHP files.
+- `tests/lint.sh`: PASS.
+- Password reset flow checks: PASS.
+- SMTP static checks: 6/6 PASS.
+- Existing PHP and JavaScript regression tests: PASS.
+
+Not performed:
+- Live Gmail SMTP authentication/delivery test. It requires the user's App Password and network connection from their Laragon machine.
+- Live password-reset click-through test against the user's local database.
+
+Database:
+- No new migration. The existing `password_reset_tokens` table from v1.0.37 is required.

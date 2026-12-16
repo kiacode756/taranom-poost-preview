@@ -1,0 +1,37 @@
+TARANOM POOST 1.0.49 — TEST REPORT
+
+Scope:
+- Product card out-of-stock badge
+- Persistent customer cart and guest-cart merge
+- Cart stock warnings and client-side checkout guard
+- Stable allow-listed shop sorting
+- Coupon usage/reservation behavior explanation and regression assertions
+
+Automated verification completed in the build environment:
+- PHP syntax: 98 PHP files checked; all passed.
+- PHP regression runner: 33 test scripts executed; all passed.
+- Assertions emitted by the complete runner: 307 PASS lines; no FAIL lines.
+- JavaScript syntax check (node --check): passed.
+- JavaScript money-input and admin-theme test suites: passed.
+- CSS structural brace-balance check: passed.
+- New tests cover customer-cart merge limits, persistent-cart integration points, product stock badges, deterministic sorting, and coupon max-use reservation behavior.
+
+Security review observations:
+- Prepared statements are used for user-controlled database values; dynamic ORDER BY choices are allow-listed.
+- CSRF token comparison uses hash_equals; POST routes enforce the token centrally.
+- Sessions use strict mode, HTTP-only cookies, and SameSite=Lax; cookies are Secure on HTTPS.
+- Passwords are hashed; authentication and sensitive request paths have rate limits.
+- Remember Me stores a hash of the validator, not the raw validator.
+- Checkout locks product and coupon rows and rechecks price/stock in a transaction. Payment callback validates the stored provider/amount and uses Verify rather than browser status as proof.
+- Uploads have a 5 MiB limit, MIME allow-list, random generated names, and an Apache deny rule for script extensions.
+
+Items that still require production attention:
+- The uploaded source archive included config/config.php. The update archive excludes it. Treat database, SMTP, application-key, and any configured API credentials from that file as exposed and rotate them.
+- The current app_url is a local .test HTTP URL; the production configuration must use the real HTTPS domain, force HTTPS, and secure cookies.
+- safeUpload validates MIME and extension but does not decode/re-encode image bytes. Consider image re-encoding and a production upload directory that cannot execute scripts on the actual web server. Apache .htaccess rules are not automatically enforced by Nginx.
+- A Content-Security-Policy header is not yet configured; introduce it carefully after accounting for existing inline scripts/styles.
+- The build environment has no PDO MySQL driver and no connection to the user's Laragon database. SQL migration, live transactional/concurrency tests, payment-provider tests, actual browser rendering, and physical-device tests were not performed here.
+
+Result:
+- Automated/static suite: PASS.
+- Live MySQL/Laragon and mobile verification: pending on the user's machine.

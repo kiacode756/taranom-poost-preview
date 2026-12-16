@@ -1,0 +1,28 @@
+Taranom Poost v1.0.24 — Test Report
+==================================
+
+PHP syntax: PASS (59 PHP files)
+JavaScript syntax (Node --check): PASS
+Automated project suite (tests/lint.sh): PASS
+24-hour discount helper tests: PASS (6/6)
+24-hour homepage/admin integration static checks: PASS (9/9)
+Existing category, brand, cart, footer, Bale, palette, auth, order-ownership, and money-input checks: PASS
+Update ZIP integrity: PASS
+Full source ZIP integrity: PASS
+
+Behavior implemented:
+- A dedicated homepage section shows active, in-stock products with a valid sale price and future sale_expires_at.
+- Each product has its own countdown, based on the database expiry timestamp.
+- New/changed discounts start a 24-hour validity window when saved.
+- Editing unrelated product details preserves an existing expiry.
+- Admin can explicitly restart the same discount for another 24 hours.
+- After expiry, the regular price is used on the product card, product page, cart, and new order calculations.
+- Expired discounts are excluded from the homepage section and price sorting uses the regular price.
+
+Not performed in this environment:
+- Live MySQL migration/read-write test against the user's Laragon database.
+- Real browser rendering/countdown test in Firefox on the user's machine.
+- End-to-end payment gateway test.
+
+Database action required:
+- Run database/migrations/1.0.24-24-hour-discounts.sql exactly once on the existing taranom_store database, after taking a backup.

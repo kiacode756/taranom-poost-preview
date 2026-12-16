@@ -1,0 +1,21 @@
+TARANOM POOST 1.0.37 - TEST REPORT
+
+Scope: password recovery link and flow, static project regressions, PHP/JavaScript syntax.
+
+Results:
+- PHP syntax checks: 71 files passed.
+- PHP test scripts: 27 scripts passed.
+- JavaScript syntax check (assets/js/app.js): passed.
+- Browser money formatting tests: passed (5 cases).
+- Admin theme toggle tests: passed.
+- Additional reset-flow checks: passed (11 checks).
+
+Not performed:
+- Live database migration execution on the user's Laragon database.
+- End-to-end email delivery. PHP mail() must be configured by the hosting environment; this cannot be verified in the build container.
+- Full browser interaction on the user's local installation.
+
+Deployment prerequisites for existing installations:
+1. Run database/migrations/1.0.37-password-reset-tokens.sql once.
+2. Add mail.from_address and mail.from_name to config/config.php.
+3. Configure and verify PHP mail() delivery on the host.

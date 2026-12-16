@@ -1,0 +1,32 @@
+Taranom Poost 1.0.40 — Test Report
+=================================
+
+Feature:
+- Optional 30-day persistent customer login (Remember Me).
+- Secure random selector/validator pair; SHA-256 validator hash stored in the database.
+- HttpOnly, SameSite=Lax cookie; Secure on HTTPS.
+- Validator rotation after automatic session restoration.
+- Current-browser token revoked at logout.
+- All persistent tokens for the customer revoked after password change/reset.
+- A failed remember-token write does not block ordinary login and is reported to the user.
+- Existing 1.0.39 shop currency-note removal is retained.
+
+Checks:
+- PHP syntax checks across the project: PASS.
+- JavaScript syntax check (`node --check assets/js/app.js`): PASS.
+- Full project lint/regression runner (`bash tests/lint.sh`): PASS.
+- New Remember Me static/security checks: 15/15 PASS.
+- All standalone PHP test files: 30/30 PASS.
+- Update ZIP integrity: verified.
+
+Not performed:
+- Live MySQL migration or login restoration against the user's Laragon database.
+- Real browser close/reopen test in the user's Firefox profile.
+
+Database action required:
+- Execute `database/migrations/1.0.40-remember-me.sql` exactly once against `taranom_store`.
+- Back up the database before applying the migration.
+
+Configuration:
+- `config/config.php` is intentionally excluded from the update package.
+- No SMTP credentials or App Passwords are included.

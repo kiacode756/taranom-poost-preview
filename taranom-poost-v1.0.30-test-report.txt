@@ -1,0 +1,29 @@
+Taranom Poost v1.0.30 — Test Report
+==================================
+
+Feature: manufacturer-country assignment for products and country-targeted homepage banners.
+
+Automated checks:
+- PHP syntax: PASS for all project PHP files.
+- JavaScript syntax (`node --check assets/js/app.js`): PASS.
+- Existing project lint suite (`tests/lint.sh`): PASS.
+- All standalone PHP tests in `tests/*.php`: PASS.
+- Country/banner integration static checks: 12/12 PASS.
+- Existing brand showcase, banner carousel, footer, cart, category tree, discounts, and order-ownership checks: PASS.
+- Product INSERT/UPDATE placeholder counts reviewed: 20/20 and 21/21 respectively.
+- Update ZIP integrity: verified.
+- Full source ZIP integrity: verified.
+
+Implementation notes:
+- Product country is stored in `products.origin_country` (`iran`, `korea`, `other`, or empty/unknown).
+- Banner country target is stored in the existing `home_slides` JSON setting; no settings-table migration is required.
+- Selecting a banner country creates an internal `/shop?country=...` destination.
+- Manual banner links are stored separately and are retained when the country target is removed.
+- Country landing pages filter active products and show category ancestors plus brands available for that country.
+- Existing products remain country-unknown after migration to avoid incorrectly guessing their origin. An admin must assign the actual country in the product editor.
+
+Not performed in this environment:
+- Live MySQL migration/write/read test against the user's Laragon database.
+- Real Firefox rendering and click-through test on the user's machine.
+
+Installation requires running `database/migrations/1.0.30-product-origin-country.sql` exactly once on the existing `taranom_store` database after taking a backup, before replacing the project files.

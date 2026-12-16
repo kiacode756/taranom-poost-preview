@@ -1,0 +1,19 @@
+Taranom Poost v1.0.28 — Test Report
+==================================
+
+PASS: tests/lint.sh (all PHP syntax checks and bundled tests completed successfully)
+PASS: tests/hero-banner-visual.php (11/11)
+PASS: tests/hero-slides-static.php (13/13)
+PASS: JavaScript syntax check (node --check assets/js/app.js)
+PASS: update version and cache-busting references are 1.0.28
+PASS: no database migration required
+
+Change scope:
+- Removed the opaque white container from CTA-only hero slides.
+- Kept optional title/subtitle inside a compact panel only when those text fields are populated.
+- Restyled the CTA as a small translucent pill and centered it at the lower edge of CTA-only slides.
+- Adjusted responsive positioning for mobile.
+
+Not performed:
+- Live browser rendering on the user's Firefox/Laragon installation.
+- Real mobile-device verification.

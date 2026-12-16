@@ -1,0 +1,21 @@
+TARANOM POOST v1.0.33 — TEST REPORT
+
+Change:
+- Removed the physical store address card from the global footer.
+- Added the address, visit hours and validated map link to the main /about page content, below the editable About text.
+- Kept the short editable About text in the footer.
+- Updated admin help text to accurately describe where the address is displayed.
+- Bumped VERSION and storefront/admin asset cache keys to 1.0.33.
+
+Checks performed:
+- PHP syntax: 67 PHP files checked; no syntax errors.
+- PHP tests: 23 test scripts executed; all passed.
+- JavaScript syntax check: passed.
+- Browser money-input tests: 5 cases passed.
+- Admin theme toggle tests: passed.
+- Money/percent/icon helper tests: passed (12 amount cases and 11 percentage cases).
+- About/address placement regression checks: 12/12 passed.
+- Existing release and regression checks: passed.
+
+Database migration: none required.
+Live Laragon/browser verification: not performed in the user's local environment.

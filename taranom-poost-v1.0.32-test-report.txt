@@ -1,0 +1,24 @@
+TARANOM POOST v1.0.32 — TEST REPORT
+
+Scope:
+- Editable About text in admin settings.
+- Physical-store address, visiting hours, and map link in the footer About column.
+- About page uses the same editable About text.
+- Safe rendering and HTTP/HTTPS validation for map links.
+
+Automated checks:
+- PHP syntax lint across project PHP files: PASS.
+- JavaScript syntax check (node --check): PASS.
+- Browser money formatting tests: PASS.
+- Admin theme toggle tests: PASS.
+- Existing PHP test scripts: 23/23 PASS.
+- New About/footer static regression checks: 10/10 PASS.
+- New settings behavior checks: 9/9 PASS.
+
+Database migration:
+- Not required. The implementation uses the existing settings table (TEXT setting_value).
+
+Limitations:
+- No live MySQL/Laragon database was connected in this environment.
+- No real browser/manual visual test against the user's local installation was performed.
+- The user must enter the actual store address, hours, and map sharing URL in Admin > Settings after installing.

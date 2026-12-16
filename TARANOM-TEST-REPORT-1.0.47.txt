@@ -1,0 +1,27 @@
+TARANOM POOST — TEST REPORT 1.0.47
+
+Scope
+- Added local-only payment simulation for order lifecycle testing.
+- Checkout submission is disabled when no payment provider and merchant ID are configured.
+- No payment provider/network request is made in local_test mode.
+- No database schema migration.
+- config/config.php is excluded from the update package.
+
+Automated checks executed
+- PHP syntax lint across all 89 application and test PHP files.
+- Node syntax check for the storefront JavaScript.
+- Existing regression suite (money inputs, account/authentication, wishlist, checkout, inventory guards, payment callback safety, admin order cancellation, layout and storefront behavior).
+- 20 new local payment simulator static regression checks.
+
+Result
+- All automated tests passed in the build environment.
+- These are syntax/static/regression checks, not a live MySQL concurrency test.
+- Not tested in the user's Laragon browser/database. The user must verify one simulated success and one simulated failure locally and inspect stock/order states.
+- No live Zarinpal, PSP, Shaparak, bank or settlement transaction was initiated.
+
+Security constraints
+- environment must equal development.
+- payment.driver must equal local_test.
+- app_url and HTTP_HOST must match a localhost, .localhost or .test host.
+- REMOTE_ADDR must be loopback.
+- Result POST requires CSRF and authenticated customer ownership.

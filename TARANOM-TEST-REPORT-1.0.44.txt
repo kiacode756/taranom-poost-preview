@@ -1,0 +1,23 @@
+Taranom Poost 1.0.44 — Checkout UX Fix Test Report
+
+Changes:
+- Cart quantity update button and instruction clarified.
+- Checkout receipt now displays selected shipping method, shipping fee, and final total.
+- Post/Tipax changes immediately update the client-side receipt.
+- Free shipping threshold is reflected after discount.
+- Server-side order submission continues to recalculate shipping and total independently.
+- No database migration required.
+
+Checks:
+- PHP syntax: PASS across 83 PHP files.
+- JavaScript syntax (node --check assets/js/app.js): PASS.
+- Existing test runner (tests/lint.sh): PASS.
+- New checkout receipt/cart guidance regression checks: 11/11 PASS.
+- Remember Me, payment safety, checkout price locking, deployment readiness, order ownership,
+  product discounts, homepage banners, brand showcase, country filtering and other regressions: PASS.
+- ZIP integrity: verified.
+
+Not performed:
+- Live execution against the user's Laragon/MySQL database.
+- Browser click-through testing in the user's Firefox session.
+- Real Zarinpal payment transaction.

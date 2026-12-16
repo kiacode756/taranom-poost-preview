@@ -1,0 +1,18 @@
+Taranom Poost 1.0.39 — Test Report
+
+Change:
+- Removed the currency notice from the shop results toolbar (including brand-filtered listings).
+- Preserved the product count, brand/country filters, pricing output, checkout and payment logic.
+- No database changes or migrations.
+
+Validation:
+- PHP syntax checks: passed for all PHP files in the 1.0.39 source tree.
+- JavaScript syntax check: passed.
+- Full tests/lint.sh: passed.
+- New shop currency notice regression checks: 2/2 passed.
+- Existing regression checks: passed.
+
+Scope note:
+- This is a focused update package, not a full source archive.
+- config/config.php and all private SMTP/database credentials are excluded.
+- No live browser test against the user's local Laragon environment was possible in this run.

@@ -1,0 +1,24 @@
+Taranom Poost 1.0.45 — Test Report
+==================================
+
+Scope: strict inventory validation across product add-to-cart, cart quantity updates, cart checkout navigation, checkout page entry, and locked order submission.
+
+Passed:
+- PHP syntax: 85 PHP files checked; no syntax errors.
+- Standalone PHP tests: 39/39 passed.
+- Project regression runner: tests/lint.sh passed.
+- JavaScript syntax: node --check assets/js/app.js passed.
+- Existing money-input JavaScript/PHP tests passed.
+- Existing admin theme JavaScript tests passed.
+- New stock-guard behavior tests passed: over-stock additions rejected; exact-to-stock additions allowed; cart update validation is atomic; invalid update preserves previous cart; valid updates and zero-to-remove work; checkout rejects stale stock.
+- New stock-guard static checks passed: product maximum, cart maximum, UI block, GET checkout validation, and POST row-lock validation.
+- Existing payment, checkout price lock, shipping receipt, Remember Me, deployment readiness, authentication, banner and other regression tests passed.
+- Update ZIP integrity verified.
+- config/config.php and production secrets are not included.
+
+Database migration: none required.
+
+Not performed:
+- Live Laragon/MySQL browser checkout test on the user's machine.
+- Real inventory race test using two simultaneous database sessions.
+- Live payment gateway transaction.

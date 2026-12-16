@@ -1,0 +1,10 @@
+Version: 1.0.6
+Automated checks:
+- PHP syntax checks across all PHP files
+- JavaScript syntax check
+- Existing amount parsing tests
+- Persian/Arabic/Latin decimal percentage parsing tests
+- Coupon discount calculation tests for percentage and fixed coupons
+- Inline brand SVG output test
+Environment limitation:
+- No local MySQL/MariaDB service is available in this build environment, so the migration and end-to-end database-backed coupon flow require verification on the user's Laragon instance.

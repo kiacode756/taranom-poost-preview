@@ -1,0 +1,34 @@
+Taranom Poost v1.0.31 — Test Report
+==================================
+
+Feature: remove a product from the authenticated customer's wishlist.
+
+Passed:
+- PHP syntax check for all project PHP files.
+- JavaScript syntax check (node --check).
+- Wishlist removal behavior: 11 assertions passed.
+- Wishlist removal static/security checks: 9 assertions passed.
+- Cart removal behavior and static checks.
+- Customer order-ownership and authentication checks.
+- Category tree and product-count checks.
+- Country banner/product filter checks (12 checks, 0 failures).
+- Deals responsive layout and 24-hour discount checks.
+- Hero visual/banner checks (11 checks, 0 failures).
+- Hero slides checks (13 checks, 0 failures).
+- Brand showcase checks.
+- Category menu checks (11 checks, 0 failures).
+- Footer contacts and Bale icon checks (14 footer checks).
+- Money/percentage formatting tests.
+
+Security behavior verified in isolated tests:
+- Requires POST and a valid CSRF token.
+- Requires an authenticated user.
+- Deletes only the matching (user_id, product_id) row.
+- Another user's saved copy of the same product remains untouched.
+- Invalid or unknown product IDs do not remove other entries.
+
+Not performed in this environment:
+- Live MySQL integration against the user's Laragon database.
+- Real browser visual/interaction testing in the user's Firefox session.
+
+Database migration: none required.

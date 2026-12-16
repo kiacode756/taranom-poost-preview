@@ -1,0 +1,47 @@
+Taranom Poost 1.0.43 — Technical Test Report
+============================================
+Baseline: user-confirmed local version 1.0.42
+Release: 1.0.43 — prelaunch hardening
+
+Implemented changes
+-------------------
+- Added database-backed per-IP rate limiting for customer registration/login, password reset, admin login, checkout, contact form, order tracking, and admin payment verification retries.
+- Rate-limit identifiers are HMACed with the installation secret; raw IP addresses are not written to the new rate-limit table.
+- Added storage/log directory creation, basic log rotation, and Apache/LiteSpeed access-denial rules for storage and log files.
+- Tightened HTTPS detection and redirect behavior. Forwarded HTTPS/IP headers are trusted only behind explicitly allow-listed proxies.
+- Updated fresh installation to require SMTP configuration, store SMTP settings in config.php, enforce HTTPS, protect installer CSRF, and recover safely if the first config write fails after database setup.
+- Hardened Zarinpal callback handling: browser Status is not treated as payment proof; provider, stored amount, and Authority are checked; payment outcomes and stock changes are serialized by an order row lock.
+- Indeterminate verification results and amount mismatches keep the order in manual_review and preserve stock/coupon state. Only explicit Verify code -51 is treated as definitive unpaid and releases reservations.
+- Added admin visibility and a POST/CSRF-protected server-side Verify retry for eligible initiated, verification_error, and expired Zarinpal transactions.
+- Checkout re-locks products in deterministic ID order and recalculates current price, sale expiry, line totals, subtotal, discounts and shipping threshold before saving the order.
+- Cron now prunes expired rate-limit, auth-attempt, password-reset, and Remember Me records.
+- Updated deployment documentation and corrected old OTP references.
+
+Automated validation
+--------------------
+- PHP syntax: 82 PHP files passed.
+- JavaScript syntax: node --check assets/js/app.js passed.
+- Project test runner (`tests/lint.sh`) passed.
+- All 36 standalone PHP test files were also executed individually; 36 passed with zero failures.
+- Existing Node-based money formatting and admin-theme checks passed.
+- Payment callback, concurrent order finalization, timeout, and admin Verify workflow static checks passed.
+- Request rate-limit, deployment readiness, checkout locked-price, and payment uncertainty checks passed.
+- Existing Remember Me, SMTP, checkout, product, banner, brand, currency, and regression tests passed.
+- ZIP integrity and file-by-file package contents were checked after package creation.
+
+Not performed in this environment
+---------------------------------
+- No live MySQL integration test against the user's Laragon database.
+- No live SMTP/Gmail delivery test as part of this release.
+- No real Zarinpal sandbox or production transaction was run.
+- No browser rendering/click-through test in the user's Firefox session.
+- No shared-hosting/cPanel deployment test.
+
+Deployment requirements
+-----------------------
+- Existing database: run database/migrations/1.0.43-prelaunch.sql once. It creates customer_remember_tokens and request_rate_limits only if missing.
+- Fresh installation: both tables are already included in database/schema.sql.
+- Preserve the existing config/config.php during update; it is intentionally excluded from the update archive.
+- For a real public deployment, install on an HTTPS domain, remove install.php after setup, configure the real Zarinpal merchant ID, verify the live payment callback, configure cron, complete store policies, and confirm backup/monitoring.
+
+This report records automated/static validation only. It is not a certification of production readiness or a substitute for live payment and hosting tests.

@@ -1,0 +1,12 @@
+Taranom Poost 1.0.36 — Test report
+
+- PHP syntax checks: passed across all PHP files in the source package.
+- JavaScript syntax check: passed.
+- Money input browser tests: passed (5 cases).
+- Admin theme tests: passed.
+- Money/percent parsing tests: passed.
+- Existing about/footer, wishlist, brand showcase, promo removal, discount, country filter and auth single-panel regression suites: passed.
+- New registration identity lookup regression tests: 5/5 passed.
+
+Environment limitation:
+No live MySQL/Laragon database was available in this test container. A browser-based registration and login against the user's local database must be verified after installing the update.
