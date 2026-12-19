@@ -6,7 +6,7 @@
 <title><?=e($title ?? 'ترنم پوست')?> | ترنم پوست</title>
 <meta name="description" content="فروشگاه محصولات مراقبت از پوست و زیبایی ترنم پوست">
 <link rel="icon" href="<?=e(url('/assets/img/logo.svg'))?>" type="image/svg+xml">
-<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.51-mobile-categories'))?>">
+<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.52-mobile-nav'))?>">
 <script defer src="<?=e(url('/assets/js/app.js?v=1.0.49'))?>"></script>
 </head>
 <body>
