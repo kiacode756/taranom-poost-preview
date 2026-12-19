@@ -1597,3 +1597,161 @@ html[data-admin-theme="dark"] body.admin-layout-body .settings-section{border-co
     overflow: visible;
   }
 }
+
+
+/* v1.0.52 — keep the category tree visible and usable on mobile.
+   The prior horizontal nav scroller clipped the absolutely positioned mega menu. */
+@media (max-width: 760px) {
+  .nav,
+  .nav-inner {
+    overflow: visible !important;
+  }
+
+  .nav-inner {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px 8px;
+    min-height: 0;
+    padding: 8px 0;
+    white-space: normal !important;
+    scroll-snap-type: none !important;
+  }
+
+  .nav-inner > a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 38px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fbfbf8;
+    color: var(--green-dark);
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .nav-category-menu {
+    position: relative !important;
+    display: block !important;
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    overflow: visible !important;
+  }
+
+  .nav-category-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 6px 11px;
+    border: 1px solid var(--accent-border);
+    border-radius: 10px;
+    background: var(--sage-2);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 850;
+    line-height: 1.6;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .nav-category-menu[open] {
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .nav-category-menu[open] > summary {
+    max-width: 100%;
+  }
+
+  .nav-category-menu > .nav-mega-panel,
+  .nav-mega-panel {
+    position: static !important;
+    inset: auto !important;
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none !important;
+    max-height: min(65svh, 560px);
+    margin: 8px 0 0;
+    padding: 10px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--accent-border);
+    border-radius: 14px;
+    background: var(--cream);
+    box-shadow: 0 10px 26px rgba(35,45,35,.12);
+    white-space: normal !important;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-tree-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .nav-tree-item {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .nav-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 6px;
+  }
+
+  .nav-tree-link {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 3px 7px;
+    padding: 5px 6px;
+    line-height: 1.7;
+  }
+
+  .nav-tree-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .nav-product-count {
+    flex: 0 0 auto;
+    font-size: 10px;
+  }
+
+  .nav-tree-toggle {
+    flex: 0 0 auto;
+    min-width: 70px;
+    min-height: 36px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .nav-tree-children:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    overflow: visible;
+  }
+}
