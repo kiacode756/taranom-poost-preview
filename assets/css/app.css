@@ -1937,6 +1937,7 @@ body.category-menu-open:before{
     width:auto!important;
     max-width:100%;
   }
+  .nav-category-menu > .nav-mega-panel,
   .nav-mega-panel{
     position:fixed!important;
     top:var(--category-panel-top,145px)!important;
