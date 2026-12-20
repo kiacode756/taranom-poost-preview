@@ -589,10 +589,11 @@
       });
     }
 
-    const currentPath = window.location.pathname.replace(/\\/$/, '') || '/';
+    const normalizeMobilePath = value => value.length > 1 && value.endsWith('/') ? value.slice(0, -1) : value;
+    const currentPath = normalizeMobilePath(window.location.pathname);
     document.querySelectorAll('[data-mobile-nav-link]').forEach(link => {
       const type = link.dataset.mobileNavLink;
-      const href = new URL(link.href, window.location.origin).pathname.replace(/\\/$/, '') || '/';
+      const href = normalizeMobilePath(new URL(link.href, window.location.origin).pathname);
       const active = (type === 'home' && currentPath === '/') ||
         (type === 'cart' && currentPath === '/cart') ||
         (type === 'account' && ['/account', '/login', '/register'].includes(currentPath));
