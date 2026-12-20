@@ -6,8 +6,8 @@
 <title><?=e($title ?? 'ترنم پوست')?> | ترنم پوست</title>
 <meta name="description" content="فروشگاه محصولات مراقبت از پوست و زیبایی ترنم پوست">
 <link rel="icon" href="<?=e(url('/assets/img/logo.svg'))?>" type="image/svg+xml">
-<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.52-mobile-nav'))?>">
-<script defer src="<?=e(url('/assets/js/app.js?v=1.0.49'))?>"></script>
+<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.53-brand-menu'))?>">
+<script defer src="<?=e(url('/assets/js/app.js?v=1.0.53-category-overlay'))?>"></script>
 </head>
 <body>
 <div class="announcement">زیبایی و مراقبت آگاهانه؛ سفارش‌های شما با بسته‌بندی مناسب ارسال می‌شوند.</div>
