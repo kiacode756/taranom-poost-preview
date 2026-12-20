@@ -16,7 +16,7 @@ $checks = [
     'brand wordmark has dedicated Latin font styling' => str_contains($css, '.brand-card-name') && str_contains($css, 'Arial,Helvetica,sans-serif'),
     'brand cards use a representative product image' => str_contains($controller, 'brand_product.image_path') && str_contains($controller, 'AS image_path') && str_contains($home, 'class="brand-card-image"') && str_contains($home, "$"."brandItem['image_path']"),
     'brand banners stack at full width' => str_contains($css, '.brand-showcase .brand-grid') && str_contains($css, 'grid-template-columns:minmax(0,1fr);'),
-    'mobile category panel is fixed and does not expand the nav row' => str_contains($css, 'top:var(--category-panel-top,145px)!important') && str_contains($css, 'flex:0 0 auto!important;') && str_contains($js, 'menu.addEventListener(\'toggle\', syncCategoryOverlay);'),
+    'mobile category panel overrides legacy static positioning' => str_contains($css, '.nav-category-menu > .nav-mega-panel,') && str_contains($css, 'top:var(--category-panel-top,145px)!important') && str_contains($css, 'position:fixed!important;') && str_contains($css, 'flex:0 0 auto!important;') && str_contains($js, 'menu.addEventListener(\'toggle\', syncCategoryOverlay);'),
     'mobile category menu closes on outside click and Escape' => str_contains($js, 'openMenu.open = false;') && str_contains($js, "event.key !== 'Escape'"),
 ];
 $failed = 0;
