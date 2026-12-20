@@ -521,3 +521,86 @@
     window.addEventListener('scroll', syncCategoryOverlay, { passive: true });
     syncCategoryOverlay();
   });
+
+
+// v1.0.54 — mobile fixed quick navigation and isolated category drawer.
+(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const drawer = document.querySelector('[data-mobile-category-drawer]');
+    const backdrop = document.querySelector('[data-mobile-category-backdrop]');
+    const openButton = document.querySelector('[data-mobile-category-open]');
+    const closeButton = document.querySelector('[data-mobile-category-close]');
+    const searchButton = document.querySelector('[data-mobile-search-open]');
+    const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+
+    function closeCategoryDrawer() {
+      if (!drawer || !backdrop) return;
+      drawer.hidden = true;
+      backdrop.hidden = true;
+      drawer.setAttribute('aria-hidden', 'true');
+      if (openButton) openButton.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('mobile-category-open');
+    }
+
+    function openCategoryDrawer() {
+      if (!drawer || !backdrop || !isMobile()) return;
+      drawer.hidden = false;
+      backdrop.hidden = false;
+      drawer.setAttribute('aria-hidden', 'false');
+      if (openButton) openButton.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('mobile-category-open');
+      const firstLink = drawer.querySelector('.nav-tree-link');
+      if (firstLink) window.requestAnimationFrame(() => firstLink.focus({ preventScroll: true }));
+    }
+
+    if (openButton) {
+      openButton.addEventListener('click', () => {
+        if (drawer && !drawer.hidden) closeCategoryDrawer();
+        else openCategoryDrawer();
+      });
+    }
+    if (closeButton) closeButton.addEventListener('click', closeCategoryDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeCategoryDrawer);
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && drawer && !drawer.hidden) {
+        closeCategoryDrawer();
+        if (openButton) openButton.focus();
+      }
+    });
+
+    if (searchButton) {
+      searchButton.addEventListener('click', () => {
+        closeCategoryDrawer();
+        const input = document.querySelector('.head-main .search input[type="search"]');
+        if (!input) {
+          window.location.href = searchButton.dataset.searchUrl || '/shop';
+          return;
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.setTimeout(() => input.focus({ preventScroll: true }), 280);
+      });
+    }
+
+    if (drawer) {
+      drawer.addEventListener('click', event => {
+        const link = event.target.closest('a.nav-tree-link');
+        if (link) closeCategoryDrawer();
+      });
+    }
+
+    const currentPath = window.location.pathname.replace(/\\/$/, '') || '/';
+    document.querySelectorAll('[data-mobile-nav-link]').forEach(link => {
+      const type = link.dataset.mobileNavLink;
+      const href = new URL(link.href, window.location.origin).pathname.replace(/\\/$/, '') || '/';
+      const active = (type === 'home' && currentPath === '/') ||
+        (type === 'cart' && currentPath === '/cart') ||
+        (type === 'account' && ['/account', '/login', '/register'].includes(currentPath));
+      if (active) link.setAttribute('aria-current', 'page');
+    });
+
+    window.addEventListener('resize', () => {
+      if (!isMobile()) closeCategoryDrawer();
+    });
+  });
+})();
