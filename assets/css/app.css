@@ -2124,3 +2124,15 @@ body.category-menu-open:before{
   .brand-showcase .brand-card-content { padding:9px 10px; }
   .brand-showcase .brand-card-name { font-size:14px; }
 }
+
+/* v1.0.55 — Keep cart and account actions exclusively in the mobile bottom navigation. */
+@media (max-width:760px) {
+  .head-actions .header-account-action,
+  .head-actions .header-cart-action {
+    display:none !important;
+  }
+  .head-actions {
+    justify-content:flex-start;
+    gap:0;
+  }
+}
