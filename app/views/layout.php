@@ -6,8 +6,8 @@
 <title><?=e($title ?? 'ترنم پوست')?> | ترنم پوست</title>
 <meta name="description" content="فروشگاه محصولات مراقبت از پوست و زیبایی ترنم پوست">
 <link rel="icon" href="<?=e(url('/assets/img/logo.svg'))?>" type="image/svg+xml">
-<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.53-brand-menu'))?>">
-<script defer src="<?=e(url('/assets/js/app.js?v=1.0.53-category-overlay'))?>"></script>
+<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.54-mobile-bottom-brand-banners'))?>">
+<script defer src="<?=e(url('/assets/js/app.js?v=1.0.54-mobile-bottom-brand-banners'))?>"></script>
 </head>
 <body>
 <div class="announcement">زیبایی و مراقبت آگاهانه؛ سفارش‌های شما با بسته‌بندی مناسب ارسال می‌شوند.</div>
@@ -42,11 +42,11 @@
         }
         $navCategoryTree=categoryTreeWithProductCounts($navCategoryTree,$directProductCounts);
       }
-      $renderNavCategoryNode=function(array $node,int $level=0) use (&$renderNavCategoryNode): string {
+      $renderNavCategoryNode=function(array $node,int $level=0,string $prefix='nav') use (&$renderNavCategoryNode): string {
         $children=$node['children']??[];
         $id=(int)($node['id']??0);
         $hasChildren=!empty($children);
-        $panelId='nav-category-children-'.$id;
+        $panelId=$prefix.'-category-children-'.$id;
         $classes='nav-tree-item nav-tree-level-'.$level.($hasChildren?' has-children':' is-leaf');
         $productCount=(int)($node['product_count']??0);
         $html='<div class="'.e($classes).'">';
@@ -59,7 +59,7 @@
         $html.='</div>';
         if($hasChildren){
           $html.='<div class="nav-tree-children" id="'.e($panelId).'" hidden>';
-          foreach($children as $child) $html.=$renderNavCategoryNode($child,$level+1);
+          foreach($children as $child) $html.=$renderNavCategoryNode($child,$level+1,$prefix);
           $html.='</div>';
         }
         $html.='</div>';
@@ -67,11 +67,23 @@
       };
     ?>
     <?php if($navCategoryTree):?><details class="nav-category-menu"><summary>دسته‌بندی‌ها <?=uiIcon('chevron-down')?></summary><div class="nav-mega-panel"><div class="nav-tree-grid">
-      <?php foreach($navCategoryTree as $root) echo $renderNavCategoryNode($root,0); ?>
+      <?php foreach($navCategoryTree as $root) echo $renderNavCategoryNode($root,0,'nav'); ?>
     </div></div></details><?php endif;?>
     <a href="<?=e(url('/about'))?>">درباره ما</a><a href="<?=e(url('/contact'))?>">تماس با ما</a>
   </div></nav>
 </header>
+<?php if(!empty($navCategoryTree)): ?>
+<div class="mobile-category-backdrop" data-mobile-category-backdrop hidden></div>
+<aside class="mobile-category-drawer" id="mobileCategoryDrawer" data-mobile-category-drawer aria-hidden="true" hidden>
+  <div class="mobile-category-drawer-head">
+    <div><strong>دسته‌بندی محصولات</strong><small>دسته موردنظرت را انتخاب کن</small></div>
+    <button class="mobile-category-close" type="button" data-mobile-category-close aria-label="بستن دسته‌بندی‌ها"><?=uiIcon('chevron-down')?></button>
+  </div>
+  <div class="mobile-category-drawer-body">
+    <div class="nav-tree-grid"><?php foreach($navCategoryTree as $root) echo $renderNavCategoryNode($root,0,'mobile'); ?></div>
+  </div>
+</aside>
+<?php endif; ?>
 <main class="container">
 <?php if($flash):?><div class="alert <?=e($flash['type'])?>"><?=e($flash['message'])?></div><?php endif;?>
 <?=$content?>
@@ -135,4 +147,11 @@
   </div>
   <div class="copyright">تمام حقوق این وب‌سایت متعلق به ترنم پوست است.</div>
 </div></footer>
+<nav class="mobile-bottom-nav" aria-label="دسترسی سریع موبایل">
+  <a class="mobile-bottom-nav-item" href="<?=e(url('/'))?>" data-mobile-nav-link="home"><?=uiIcon('home')?><span>خانه</span></a>
+  <button class="mobile-bottom-nav-item" type="button" data-mobile-category-open aria-controls="mobileCategoryDrawer" aria-expanded="false"><?=uiIcon('layout-dashboard')?><span>دسته‌بندی</span></button>
+  <a class="mobile-bottom-nav-item" href="<?=e(url('/cart'))?>" data-mobile-nav-link="cart"><?=uiIcon('shopping-bag')?><span>سبد خرید</span><b class="mobile-bottom-nav-count"><?=cartCount()?></b></a>
+  <button class="mobile-bottom-nav-item" type="button" data-mobile-search-open><?=uiIcon('search')?><span>جستجو</span></button>
+  <a class="mobile-bottom-nav-item" href="<?=e(url($user?'/account':'/login'))?>" data-mobile-nav-link="account"><?=uiIcon('user-round')?><span>حساب کاربری</span></a>
+</nav>
 </body></html>
