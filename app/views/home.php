@@ -37,10 +37,15 @@
  <div class="brand-grid">
   <?php foreach ($brands as $brandItem): ?>
    <a class="brand-card" href="<?=e(url('/shop?brand='.rawurlencode((string)$brandItem['slug'])))?>" aria-label="مشاهده محصولات برند <?=e($brandItem['name'])?>">
-    <span class="brand-card-kicker" lang="en" dir="ltr">SKINCARE BRAND</span>
-    <strong class="brand-card-name" lang="en" dir="ltr"><?=e($brandItem['name'])?></strong>
-    <span class="brand-card-meta"><b><?=e(number_format((int)$brandItem['product_count']))?></b> محصول</span>
-    <span class="brand-card-arrow" aria-hidden="true"><?=uiIcon('arrow-left')?></span>
+    <span class="brand-card-image-wrap">
+     <img class="brand-card-image" src="<?=e(url((string)($brandItem['image_path'] ?: '/assets/img/product-placeholder.svg')))?>" alt="محصولی از برند <?=e($brandItem['name'])?>" loading="lazy">
+    </span>
+    <span class="brand-card-content">
+     <span class="brand-card-kicker" lang="en" dir="ltr">DISCOVER THE BRAND</span>
+     <strong class="brand-card-name" lang="en" dir="ltr"><?=e($brandItem['name'])?></strong>
+     <span class="brand-card-meta"><b><?=e(number_format((int)$brandItem['product_count']))?></b> محصول</span>
+     <span class="brand-card-cta">مشاهده و خرید محصولات <?=uiIcon('arrow-left')?></span>
+    </span>
    </a>
   <?php endforeach; ?>
  </div>
