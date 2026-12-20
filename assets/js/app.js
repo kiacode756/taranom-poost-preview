@@ -482,3 +482,47 @@
   });
 
 })();
+
+  // v1.0.53: mobile category navigation opens as a fixed overlay without changing header height.
+  document.addEventListener('DOMContentLoaded', () => {
+    const menus = Array.from(document.querySelectorAll('.nav-category-menu'));
+    if (!menus.length) return;
+
+    const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
+
+    function syncCategoryOverlay() {
+      const openMenu = menus.find(menu => menu.open);
+      if (!openMenu || !isMobile()) {
+        document.body.classList.remove('category-menu-open');
+        return;
+      }
+
+      const summary = openMenu.querySelector(':scope > summary');
+      if (!summary) return;
+
+      const rect = summary.getBoundingClientRect();
+      const panelTop = Math.max(12, Math.min(rect.bottom + 8, window.innerHeight - 170));
+      document.documentElement.style.setProperty('--category-panel-top', panelTop + 'px');
+      document.body.classList.add('category-menu-open');
+    }
+
+    menus.forEach(menu => {
+      menu.addEventListener('toggle', syncCategoryOverlay);
+      menu.addEventListener('click', event => {
+        if (event.target.closest(':scope > summary')) {
+          window.requestAnimationFrame(syncCategoryOverlay);
+        }
+      });
+    });
+
+    document.addEventListener('click', event => {
+      const openMenu = menus.find(menu => menu.open);
+      if (openMenu && !openMenu.contains(event.target)) {
+        openMenu.open = false;
+      }
+    });
+
+    window.addEventListener('resize', syncCategoryOverlay);
+    window.addEventListener('scroll', syncCategoryOverlay, { passive: true });
+    syncCategoryOverlay();
+  });
