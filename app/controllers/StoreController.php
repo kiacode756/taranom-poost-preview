@@ -22,7 +22,15 @@ final class StoreController {
         $pdo = db();
         // Homepage brand showcase: include only active brands that currently have active products.
         // The count is derived from products, so empty brand records never appear on the storefront.
-        $brands = $pdo->query("SELECT b.id,b.name,b.slug,COUNT(DISTINCT p.id) AS product_count
+        $brands = $pdo->query("SELECT b.id,b.name,b.slug,COUNT(DISTINCT p.id) AS product_count,
+                (SELECT brand_product.image_path
+                 FROM products brand_product
+                 WHERE brand_product.brand_id=b.id
+                   AND brand_product.is_active=1
+                   AND brand_product.image_path IS NOT NULL
+                   AND brand_product.image_path<>''
+                 ORDER BY brand_product.is_featured DESC,brand_product.created_at DESC,brand_product.id DESC
+                 LIMIT 1) AS image_path
             FROM brands b
             INNER JOIN products p ON p.brand_id=b.id AND p.is_active=1
             WHERE b.is_active=1
