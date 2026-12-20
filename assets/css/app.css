@@ -1992,3 +1992,135 @@ body.category-menu-open:before{
     padding:8px;
   }
 }
+
+
+/* v1.0.54 — Hirmah-inspired image-led brand banners and mobile quick navigation. */
+.brand-showcase .brand-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
+.brand-showcase .brand-card {
+  display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  width:100%; min-width:0; min-height:270px; overflow:hidden;
+  border:1px solid rgba(89,113,81,.16); border-radius:24px;
+  background:radial-gradient(ellipse at 9% 15%,rgba(255,255,255,.82),transparent 44%),linear-gradient(105deg,#e8eeee 0%,#f7f5f2 54%,#f3f0e9 100%);
+  box-shadow:0 7px 22px rgba(49,64,48,.07); direction:ltr;
+}
+.brand-showcase .brand-card-image-wrap {
+  display:flex; align-items:center; justify-content:center;
+  min-width:0; min-height:270px; padding:18px;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(218,229,223,.46));
+}
+.brand-showcase .brand-card-image {
+  display:block; width:100%; height:100%; min-height:225px; max-height:300px;
+  object-fit:contain; object-position:center; mix-blend-mode:multiply;
+}
+.brand-showcase .brand-card-content {
+  align-items:flex-start; justify-content:center; min-width:0;
+  padding:clamp(20px,3.4vw,42px); gap:9px; direction:rtl; text-align:right;
+}
+.brand-showcase .brand-card-kicker { color:#64765d; font:800 10px/1.6 Arial,Helvetica,sans-serif; letter-spacing:2.4px; }
+.brand-showcase .brand-card-name { color:#424a43; font-size:clamp(22px,2.7vw,34px); font-weight:900; line-height:1.65; overflow-wrap:anywhere; }
+.brand-showcase .brand-card-meta { color:#737b72; font-size:13px; }
+.brand-showcase .brand-card-cta { min-height:42px; margin-top:9px; padding:8px 22px; border-radius:999px; background:#67745e; color:#fff; font-size:12px; }
+.brand-showcase .brand-card:hover .brand-card-cta { background:#485744; }
+
+.mobile-bottom-nav, .mobile-category-backdrop, .mobile-category-drawer { display:none; }
+
+@media (max-width:760px) {
+  body { padding-bottom:calc(104px + env(safe-area-inset-bottom)); }
+  .header .nav { display:none!important; }
+  .mobile-bottom-nav {
+    position:fixed; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); left:12px;
+    z-index:1005; display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    align-items:stretch; min-height:76px; padding:7px 6px;
+    border:1px solid rgba(87,105,78,.12); border-radius:28px;
+    background:rgba(255,255,255,.97); box-shadow:0 8px 30px rgba(26,34,25,.17);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  }
+  .mobile-bottom-nav-item {
+    position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:3px; min-width:0; min-height:60px; padding:3px 1px; border:0; border-radius:17px;
+    background:transparent; color:#171a16; text-decoration:none; font:inherit; -webkit-tap-highlight-color:transparent;
+  }
+  .mobile-bottom-nav-item .ui-icon { display:block; width:25px; height:25px; flex:0 0 25px; stroke-width:1.85; }
+  .mobile-bottom-nav-item span {
+    display:block; max-width:100%; overflow:hidden; color:inherit;
+    font-size:clamp(9px,2.45vw,11px); font-weight:800; line-height:1.5;
+    text-align:center; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .mobile-bottom-nav-item:active { background:#f0f3ed; }
+  .mobile-bottom-nav-item[aria-current="page"] { color:var(--green-dark); }
+  .mobile-bottom-nav-count {
+    position:absolute; top:0; right:calc(50% - 24px); display:flex; align-items:center; justify-content:center;
+    min-width:16px; height:16px; padding:0 4px; border:1.5px solid #fff; border-radius:99px;
+    background:var(--green); color:#fff; font-size:9px; line-height:1;
+  }
+  .mobile-category-backdrop:not([hidden]) {
+    position:fixed; inset:0; z-index:1010; display:block;
+    background:rgba(15,20,15,.38); backdrop-filter:blur(2px);
+  }
+  .mobile-category-drawer:not([hidden]) {
+    position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); left:12px;
+    z-index:1011; display:flex; flex-direction:column; width:auto;
+    max-height:min(78dvh,680px); min-height:min(330px,58dvh); overflow:hidden;
+    border:1px solid rgba(80,100,73,.17); border-radius:23px; background:#fff;
+    box-shadow:0 18px 55px rgba(18,27,18,.24);
+  }
+  .mobile-category-drawer-head {
+    display:flex; flex:0 0 auto; align-items:center; justify-content:space-between; gap:10px;
+    padding:15px 16px 12px; border-bottom:1px solid var(--line); background:#fbfcf9;
+  }
+  .mobile-category-drawer-head>div { display:flex; flex-direction:column; min-width:0; gap:1px; }
+  .mobile-category-drawer-head strong { color:var(--green-dark); font-size:15px; font-weight:900; }
+  .mobile-category-drawer-head small { color:var(--muted); font-size:10px; }
+  .mobile-category-close {
+    display:inline-flex; align-items:center; justify-content:center; flex:0 0 38px;
+    width:38px; height:38px; min-height:38px; border:1px solid var(--line); border-radius:50%;
+    background:#fff; color:var(--green-dark);
+  }
+  .mobile-category-close .ui-icon { width:20px; height:20px; transform:rotate(180deg); }
+  .mobile-category-drawer-body {
+    flex:1 1 auto; min-height:0; padding:10px 12px 16px; overflow-x:hidden; overflow-y:auto;
+    overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  }
+  .mobile-category-drawer .nav-tree-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:7px; width:100%; min-width:0; }
+  .mobile-category-drawer .nav-tree-item { width:100%; min-width:0; }
+  .mobile-category-drawer .nav-tree-row {
+    display:flex; align-items:center; gap:7px; min-width:0; padding:5px 7px;
+    border:1px solid #edf0e9; border-radius:12px; background:#fbfcf9;
+  }
+  .mobile-category-drawer .nav-tree-link {
+    display:flex; flex:1 1 auto; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    min-width:0; gap:3px 7px; padding:5px 4px; color:#303a2e; font-size:12px; line-height:1.7;
+  }
+  .mobile-category-drawer .nav-tree-name { min-width:0; overflow-wrap:anywhere; }
+  .mobile-category-drawer .nav-product-count { color:#84907e; font-size:10px; }
+  .mobile-category-drawer .nav-tree-toggle {
+    display:inline-flex; flex:0 0 auto; align-items:center; justify-content:center; gap:4px;
+    min-width:67px; min-height:35px; padding:5px 7px; border:1px solid #e3e9de;
+    border-radius:9px; background:#f2f5ef; color:#50644b; font-size:10px;
+  }
+  .mobile-category-drawer .nav-tree-toggle .ui-icon { width:14px; height:14px; }
+  .mobile-category-drawer .nav-tree-children:not([hidden]) {
+    display:grid; grid-template-columns:minmax(0,1fr); gap:6px; width:100%; min-width:0; padding:7px 15px 3px 0;
+  }
+  body.mobile-category-open { overflow:hidden; }
+  body.mobile-category-open .mobile-bottom-nav { visibility:hidden; pointer-events:none; }
+
+  .brand-showcase .brand-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .brand-showcase .brand-card { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); min-height:158px; border-radius:17px; }
+  .brand-showcase .brand-card-image-wrap { min-height:158px; padding:7px; }
+  .brand-showcase .brand-card-image { min-height:144px; max-height:175px; }
+  .brand-showcase .brand-card-content { padding:12px 13px; gap:4px; }
+  .brand-showcase .brand-card-kicker { font-size:8px; letter-spacing:1px; }
+  .brand-showcase .brand-card-name { font-size:clamp(14px,3.8vw,19px); line-height:1.55; }
+  .brand-showcase .brand-card-meta { font-size:10px; }
+  .brand-showcase .brand-card-cta { min-height:31px; margin-top:3px; padding:5px 9px; gap:5px; font-size:9px; }
+  .brand-showcase .brand-card-cta .ui-icon { width:13px; height:13px; flex-basis:13px; }
+}
+@media (max-width:380px) {
+  .mobile-bottom-nav { right:8px; left:8px; min-height:72px; padding-inline:3px; }
+  .mobile-bottom-nav-item .ui-icon { width:23px; height:23px; flex-basis:23px; }
+  .mobile-bottom-nav-item span { font-size:9px; }
+  .brand-showcase .brand-card { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); }
+  .brand-showcase .brand-card-content { padding:9px 10px; }
+  .brand-showcase .brand-card-name { font-size:14px; }
+}
