@@ -42,7 +42,7 @@
     </span>
     <span class="brand-card-content">
      <span class="brand-card-kicker" lang="en" dir="ltr">DISCOVER THE BRAND</span>
-     <strong class="brand-card-name" lang="en" dir="ltr"><?=e($brandItem['name'])?></strong>
+     <strong class="brand-card-name" dir="auto"><?=e($brandItem['name'])?></strong>
      <span class="brand-card-meta"><b><?=e(number_format((int)$brandItem['product_count']))?></b> محصول</span>
      <span class="brand-card-cta">مشاهده و خرید محصولات <?=uiIcon('arrow-left')?></span>
     </span>
