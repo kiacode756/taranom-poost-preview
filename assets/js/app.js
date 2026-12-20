@@ -508,11 +508,6 @@
 
     menus.forEach(menu => {
       menu.addEventListener('toggle', syncCategoryOverlay);
-      menu.addEventListener('click', event => {
-        if (event.target.closest(':scope > summary')) {
-          window.requestAnimationFrame(syncCategoryOverlay);
-        }
-      });
     });
 
     document.addEventListener('click', event => {
