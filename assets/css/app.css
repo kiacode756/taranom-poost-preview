@@ -1755,3 +1755,239 @@ html[data-admin-theme="dark"] body.admin-layout-body .settings-section{border-co
     overflow: visible;
   }
 }
+
+/* v1.0.53 — image-led brand banners and non-disruptive mobile category overlay. */
+
+/* Brand banners follow the supplied full-width, stacked reference on every screen. */
+.brand-showcase .brand-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:18px;
+}
+.brand-showcase .brand-card{
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  align-items:stretch;
+  min-width:0;
+  min-height:230px;
+  padding:0;
+  gap:0;
+  direction:ltr;
+  overflow:hidden;
+  border:1px solid var(--accent-border);
+  border-radius:22px;
+  background:linear-gradient(110deg,var(--cream) 0%,var(--sage-2) 100%);
+  box-shadow:0 8px 22px rgba(40,55,40,.06);
+  text-align:right;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.brand-showcase .brand-card:before{display:none}
+.brand-showcase .brand-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--green);
+  box-shadow:var(--shadow);
+}
+.brand-card-image-wrap{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:100%;
+  overflow:hidden;
+  padding:14px;
+  background:rgba(255,255,255,.68);
+}
+.brand-card-image{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:190px;
+  max-height:250px;
+  object-fit:contain;
+  object-position:center;
+  mix-blend-mode:multiply;
+}
+.brand-card-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  min-width:0;
+  padding:24px 30px;
+  gap:8px;
+  direction:rtl;
+  text-align:right;
+}
+.brand-showcase .brand-card-kicker{
+  color:var(--green);
+  font:800 10px/1.5 Arial,Helvetica,sans-serif;
+  letter-spacing:2px;
+}
+.brand-showcase .brand-card-name{
+  display:block;
+  max-width:100%;
+  color:var(--green-dark);
+  font:800 clamp(21px,2.4vw,30px)/1.5 Arial,Helvetica,sans-serif;
+  letter-spacing:.2px;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+.brand-showcase .brand-card-meta{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--muted);
+  font-size:12px;
+}
+.brand-showcase .brand-card-meta b{color:var(--green);font-weight:900}
+.brand-card-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:7px;
+  min-height:39px;
+  padding:7px 17px;
+  border-radius:999px;
+  background:var(--green);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.6;
+  transition:background .2s ease,transform .2s ease;
+}
+.brand-card-cta .ui-icon{width:16px;height:16px;flex:0 0 16px}
+.brand-card:hover .brand-card-cta{background:var(--green-dark);transform:translateY(-1px)}
+
+/* Keep the category panel outside the mobile header's layout flow. */
+body.category-menu-open:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:rgba(25,32,25,.22);
+  pointer-events:none;
+}
+@media(max-width:760px){
+  .brand-showcase .brand-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .brand-showcase .brand-card{
+    grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);
+    min-height:158px;
+    border-radius:17px;
+  }
+  .brand-card-image-wrap{padding:8px}
+  .brand-card-image{min-height:138px;max-height:174px}
+  .brand-card-content{padding:13px 14px;gap:5px}
+  .brand-showcase .brand-card-kicker{font-size:8px;letter-spacing:1.4px}
+  .brand-showcase .brand-card-name{font-size:clamp(15px,4.2vw,20px);line-height:1.45}
+  .brand-showcase .brand-card-meta{font-size:10px}
+  .brand-card-cta{min-height:32px;margin-top:3px;padding:5px 10px;font-size:10px;gap:5px}
+  .brand-card-cta .ui-icon{width:13px;height:13px;flex-basis:13px}
+
+  .header{z-index:50}
+  .nav{
+    position:relative;
+    z-index:51;
+    overflow:visible!important;
+  }
+  .nav-inner{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    align-items:center;
+    justify-content:flex-start;
+    gap:7px 8px;
+    min-height:0;
+    padding:7px 0;
+    overflow:visible!important;
+    overflow-x:visible!important;
+    overflow-y:visible!important;
+    white-space:normal!important;
+    scroll-snap-type:none!important;
+  }
+  .nav-inner > a,
+  .nav-category-menu > summary{
+    display:inline-flex;
+    flex:0 0 auto;
+    align-items:center;
+    justify-content:center;
+    min-height:38px;
+    padding:6px 10px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fbfbf8;
+    color:var(--green-dark);
+    font-size:12px;
+    line-height:1.6;
+    white-space:nowrap;
+  }
+  .nav-category-menu{
+    position:static!important;
+    display:block!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  .nav-category-menu[open]{
+    flex:0 0 auto!important;
+    width:auto!important;
+    min-width:0!important;
+  }
+  .nav-category-menu[open] > summary{
+    width:auto!important;
+    max-width:100%;
+  }
+  .nav-mega-panel{
+    position:fixed!important;
+    top:var(--category-panel-top,145px)!important;
+    right:12px!important;
+    left:12px!important;
+    inset-inline:12px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:min(66dvh,560px)!important;
+    margin:0!important;
+    padding:10px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    border:1px solid var(--accent-border);
+    border-radius:15px;
+    background:var(--cream);
+    box-shadow:0 18px 45px rgba(20,30,20,.22);
+    white-space:normal!important;
+    z-index:1201!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .nav-tree-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:7px;
+    width:100%;
+    min-width:0;
+  }
+  .nav-tree-item{width:100%;min-width:0;max-width:100%}
+  .nav-tree-row{display:flex;align-items:center;gap:7px;min-width:0;padding:6px}
+  .nav-tree-link{
+    display:flex;
+    flex:1 1 auto;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    min-width:0;
+    gap:3px 7px;
+    padding:5px 6px;
+    line-height:1.7;
+  }
+  .nav-tree-name{min-width:0;overflow-wrap:anywhere}
+  .nav-tree-toggle{flex:0 0 auto;min-width:70px;min-height:36px;padding:5px 7px;font-size:10px}
+  .nav-tree-children:not([hidden]){
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:6px;
+    width:100%;
+    min-width:0;
+    padding:8px;
+  }
+}
