@@ -58,7 +58,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
             <span class="slide-preview-label">قالب موبایل · ۴:۵</span>
             <div class="slide-preview-frame slide-preview-frame--mobile">
               <img id="slide-preview-mobile-img" src="<?=!empty($editing['mobile_image_path'])?e(url($editing['mobile_image_path'])):''?>" alt="پیش‌نمایش بنر موبایل" <?=empty($editing['mobile_image_path'])?'hidden':''?>>
-              <div id="slide-preview-mobile-empty" class="mobile-banner-template-placeholder" <?=!empty($editing['mobile_image_path'])?'hidden':''>
+              <div id="slide-preview-mobile-empty" class="mobile-banner-template-placeholder" <?=!empty($editing['mobile_image_path'])?'hidden':''?>>
                 <span class="mobile-banner-template-brand">TARANOM POOST</span>
                 <div class="mobile-banner-template-photo"><?=uiIcon('image-plus')?><strong>جای عکس محصول</strong><small>عکس را بعداً اینجا بارگذاری کن</small></div>
                 <div class="mobile-banner-template-copy"><strong><?=e($editing['title']??'عنوان بنر شما')?></strong><span><?=e($editing['subtitle']??'توضیح کوتاه بنر در این قسمت نمایش داده می‌شود.')?></span><em><?=e($editing['button_text']??'مشاهده محصولات')?></em></div>
