@@ -3528,3 +3528,103 @@ body.category-menu-open:before{
   .hero-slider-prev { right: 14px !important; }
   .hero-slider-next { left: 14px !important; }
 }
+
+
+/* v1.0.66 — mobile hero: remove white gutters and white control backplates */
+@media (max-width: 760px) {
+  .hero-slider,
+  .hero-slider-track,
+  .hero-slide,
+  .hero-slide-media {
+    background: transparent !important;
+  }
+
+  .hero-slider {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+    border-radius: 15px !important;
+  }
+
+  /* Mobile banners are authored at 16:9: use the full image width with no side bars. */
+  .hero-slide-media {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden !important;
+    line-height: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  .hero-slide-image {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    background: transparent !important;
+  }
+
+  /* Keep slide text directly on the page surface; remove the pale/white card. */
+  .hero-slide-copy,
+  .hero-slide-copy.has-copy-text,
+  .hero-slide-copy:not(.has-copy-text) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    padding: 10px 12px 12px !important;
+  }
+
+  .hero-slide-cta,
+  .hero-slide-copy:not(.has-copy-text) .hero-slide-cta {
+    background: var(--green, #344333) !important;
+    color: #fff !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: 0 3px 10px rgba(28, 42, 30, .16) !important;
+    text-shadow: none !important;
+    opacity: 1 !important;
+  }
+
+  /* Arrow controls no longer sit in white circular backplates. */
+  .hero-slider-arrow {
+    background: rgba(37, 54, 40, .62) !important;
+    border: 1px solid rgba(255,255,255,.32) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.12) !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .hero-slider-arrow:hover,
+  .hero-slider-arrow:focus-visible,
+  .hero-slider-arrow:active {
+    background: rgba(37, 54, 40, .82) !important;
+    border-color: rgba(255,255,255,.45) !important;
+    color: #fff !important;
+  }
+
+  .hero-slider-dots {
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .hero-slider-dots button {
+    background: rgba(37, 54, 40, .38) !important;
+  }
+
+  .hero-slider-dots button.is-active {
+    background: var(--green, #344333) !important;
+  }
+}
