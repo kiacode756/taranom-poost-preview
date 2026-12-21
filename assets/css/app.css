@@ -3058,8 +3058,9 @@ body.category-menu-open:before{
 }
 
 
-/* v1.0.61 — desktop hero text safe-zone and arrow separation.
-   Keep the navigation controls in outer gutters and the Persian copy in a dedicated RTL column. */
+/* v1.0.62 — desktop hero slider: reserve independent side gutters for controls.
+   The RTL copy stays in a constrained right-hand column; arrows remain at the outer edges.
+   These rules intentionally apply only above the mobile breakpoint. */
 @media (min-width: 761px) {
   .hero-slider {
     position: relative !important;
@@ -3079,31 +3080,45 @@ body.category-menu-open:before{
     inset: 0 !important;
     z-index: 1 !important;
     pointer-events: none !important;
+    background: linear-gradient(
+      270deg,
+      rgba(249,248,242,.96) 0%,
+      rgba(249,248,242,.86) 28%,
+      rgba(249,248,242,.34) 54%,
+      rgba(249,248,242,0) 78%
+    ) !important;
   }
 
+  /* Reserve a full control gutter on both sides. */
   .hero-slide-copy.has-copy-text {
     position: absolute !important;
     z-index: 3 !important;
     top: 50% !important;
-    right: clamp(88px, 8vw, 116px) !important;
+    right: clamp(92px, 7.5vw, 124px) !important;
     bottom: auto !important;
     left: auto !important;
     transform: translateY(-50%) !important;
     display: flex !important;
-    flex-flow: column nowrap !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
     align-items: flex-start !important;
     justify-content: center !important;
-    gap: clamp(8px, .9vw, 13px) !important;
-    width: min(44%, 510px) !important;
+    gap: clamp(9px, 1vw, 14px) !important;
+    width: min(40%, 500px) !important;
     min-width: 0 !important;
-    max-width: calc(100% - 190px) !important;
+    max-width: calc(100% - 220px) !important;
     max-height: calc(100% - 48px) !important;
     margin: 0 !important;
-    padding: clamp(18px, 2.2vw, 30px) !important;
+    padding: clamp(20px, 2.2vw, 32px) !important;
+    box-sizing: border-box !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-    box-sizing: border-box !important;
+    border: 1px solid rgba(255,255,255,.82) !important;
     border-radius: 18px !important;
+    background: rgba(255,255,255,.91) !important;
+    box-shadow: 0 12px 30px rgba(30,42,28,.14) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     direction: rtl !important;
     unicode-bidi: plaintext !important;
     text-align: right !important;
@@ -3123,8 +3138,8 @@ body.category-menu-open:before{
   }
 
   .hero-slide-copy.has-copy-text > .hero-slide-title {
-    font-size: clamp(21px, 2.35vw, 34px) !important;
-    line-height: 1.65 !important;
+    font-size: clamp(22px, 2.25vw, 34px) !important;
+    line-height: 1.68 !important;
     text-wrap: pretty;
   }
 
@@ -3145,7 +3160,7 @@ body.category-menu-open:before{
     width: fit-content !important;
     max-width: 100% !important;
     min-height: 44px !important;
-    margin: 5px 0 0 !important;
+    margin: 4px 0 0 !important;
     padding: 10px 19px !important;
     transform: none !important;
     direction: rtl !important;
@@ -3154,6 +3169,8 @@ body.category-menu-open:before{
     text-align: center !important;
   }
 
+  /* Arrows are pinned to the outer banner gutters, above the artwork but
+     outside the text panel's reserved area. */
   .hero-slider-arrow {
     position: absolute !important;
     z-index: 8 !important;
@@ -3176,33 +3193,34 @@ body.category-menu-open:before{
   }
 
   .hero-slider-prev {
-    right: 16px !important;
+    right: 12px !important;
     left: auto !important;
   }
 
   .hero-slider-next {
-    left: 16px !important;
+    left: 12px !important;
     right: auto !important;
   }
 
   .hero-slider-dots,
   .hero-slider-count {
-    z-index: 7 !important;
+    z-index: 8 !important;
   }
 }
 
-/* Tablet landscape: retain a narrower RTL copy block and the same reserved control gutters. */
+/* Tablet landscape: narrower copy and slightly smaller outer controls,
+   while preserving the same reserved side gutters. */
 @media (min-width: 761px) and (max-width: 1024px) {
   .hero-slide-copy.has-copy-text {
-    right: 78px !important;
-    width: min(46%, 410px) !important;
-    max-width: calc(100% - 150px) !important;
-    padding: 15px 17px !important;
-    gap: 7px !important;
+    right: 76px !important;
+    width: min(43%, 410px) !important;
+    max-width: calc(100% - 164px) !important;
+    padding: 16px 18px !important;
+    gap: 8px !important;
   }
 
   .hero-slide-copy.has-copy-text > .hero-slide-title {
-    font-size: clamp(18px, 2.25vw, 25px) !important;
+    font-size: clamp(18px, 2.2vw, 25px) !important;
   }
 
   .hero-slide-copy.has-copy-text > .hero-slide-subtitle {
@@ -3216,6 +3234,6 @@ body.category-menu-open:before{
     min-height: 40px !important;
   }
 
-  .hero-slider-prev { right: 13px !important; }
-  .hero-slider-next { left: 13px !important; }
+  .hero-slider-prev { right: 10px !important; }
+  .hero-slider-next { left: 10px !important; }
 }
