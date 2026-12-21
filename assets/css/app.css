@@ -4085,3 +4085,296 @@ body.category-menu-open:before{
     font-size: 9px !important;
   }
 }
+
+
+/* v1.0.70 — mobile hero: consistent 16:9 media frame and in-flow copy/CTA.
+   All rules are scoped to mobile; desktop and tablet landscape remain unchanged. */
+@media (max-width: 767px) {
+  .hero-slider {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 14px 0 24px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-slider-track {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .hero-slide,
+  .hero-slide.is-active {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    transition: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-slide {
+    display: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+  }
+
+  .hero-slide.is-active {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 1 !important;
+  }
+
+  /* Keep the image itself in a fixed, predictable mobile frame. */
+  .hero-slide-media {
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 9 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    line-height: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-slide-image {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    background: transparent !important;
+  }
+
+  /* No overlay gradient: slide copy follows the image and cannot collide with CTA. */
+  .hero-slide-shade {
+    display: none !important;
+  }
+
+  .hero-slide-copy,
+  .hero-slide-copy.has-copy-text,
+  .hero-slide-copy:not(.has-copy-text) {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 11px 14px 13px !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(91, 115, 84, .14) !important;
+    border-radius: 0 !important;
+    background: #f7f8f3 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    direction: rtl !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box !important;
+  }
+
+  .hero-slide-copy > .hero-slide-title {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: clamp(15px, 4.1vw, 19px) !important;
+    line-height: 1.6 !important;
+    font-weight: 900 !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+    text-wrap: pretty !important;
+  }
+
+  .hero-slide-copy > .hero-slide-subtitle {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: clamp(11px, 3.2vw, 13px) !important;
+    line-height: 1.75 !important;
+    overflow-wrap: anywhere !important;
+    word-break: normal !important;
+  }
+
+  .hero-slide .hero-slide-copy .hero-slide-cta,
+  .hero-slide .hero-slide-copy:not(.has-copy-text) .hero-slide-cta {
+    position: static !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: flex-start !important;
+    flex: 0 0 auto !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    margin: 5px 0 0 !important;
+    padding: 8px 15px !important;
+    border: 1px solid #5b7354 !important;
+    border-radius: 999px !important;
+    background: #5b7354 !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    line-height: 1.5 !important;
+    font-weight: 800 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+    opacity: 1 !important;
+    transform: none !important;
+    box-shadow: 0 3px 9px rgba(28, 42, 30, .16) !important;
+  }
+
+  .hero-slide .hero-slide-copy .hero-slide-cta .ui-icon {
+    width: 15px !important;
+    height: 15px !important;
+    flex: 0 0 15px !important;
+  }
+
+  /* Controls sit over the image area only, outside the copy/CTA region. */
+  .hero-slider-arrow {
+    position: absolute !important;
+    z-index: 12 !important;
+    top: calc((100vw - 28px) * .28125) !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    max-width: 34px !important;
+    max-height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid rgba(255,255,255,.82) !important;
+    border-radius: 50% !important;
+    background: rgba(52,67,51,.72) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.18) !important;
+    transform: translateY(-50%) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    backdrop-filter: blur(3px) !important;
+  }
+
+  .hero-slider-arrow .ui-icon {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .hero-slider-prev {
+    right: 9px !important;
+    left: auto !important;
+  }
+
+  .hero-slider-next {
+    left: 9px !important;
+    right: auto !important;
+  }
+
+  .hero-slider-arrow:hover,
+  .hero-slider-arrow:focus-visible,
+  .hero-slider-arrow:active {
+    transform: translateY(-50%) !important;
+    background: rgba(52,67,51,.88) !important;
+    color: #fff !important;
+  }
+
+  .hero-slider-dots {
+    display: none !important;
+  }
+
+  .hero-slider-count {
+    display: none !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-slide-copy,
+  .hero-slide-copy.has-copy-text,
+  .hero-slide-copy:not(.has-copy-text) {
+    padding: 9px 11px 11px !important;
+  }
+
+  .hero-slide-title {
+    font-size: 15px !important;
+  }
+
+  .hero-slide-subtitle {
+    font-size: 11px !important;
+  }
+
+  .hero-slide .hero-slide-copy .hero-slide-cta {
+    min-height: 38px !important;
+    padding: 7px 12px !important;
+    font-size: 11px !important;
+  }
+
+  .hero-slider-arrow {
+    width: 31px !important;
+    height: 31px !important;
+    min-width: 31px !important;
+    min-height: 31px !important;
+    max-width: 31px !important;
+    max-height: 31px !important;
+  }
+}
