@@ -1,5 +1,5 @@
 <?php if (!empty($heroSlides)): ?>
-<section class="hero-slider" data-home-slider aria-label="بنرهای ویژه ترنم پوست" aria-roledescription="carousel">
+<section class="hero-slider" dir="rtl" lang="fa" data-home-slider aria-label="بنرهای ویژه ترنم پوست" aria-roledescription="carousel">
   <div class="hero-slider-track">
     <?php foreach ($heroSlides as $slideIndex => $slide):
       $slideHref = (string)($slide['link_url'] ?? '/shop');
