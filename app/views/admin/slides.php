@@ -13,7 +13,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
 </div>
 <div class="panel-card slide-admin-help">
   <strong>راهنمای بنر اسلایدی</strong>
-  <p class="muted small">برای هر اسلاید می‌توانید تصویر عریض دسکتاپ و تصویر اختصاصی موبایل بارگذاری کنید. تصویر دسکتاپ با نسبت پیشنهادی ۱۶:۵ و تصویر موبایل با نسبت ۴:۵ (پیشنهاد: ۱۰۸۰×۱۳۵۰ پیکسل) بهترین نتیجه را می‌دهد. تصویر موبایل اختیاری است؛ اگر آن را بعداً اضافه کنید، فقط در گوشی نمایش داده می‌شود. فرمت‌های JPG، PNG و WEBP تا ۵ مگابایت پشتیبانی می‌شوند.</p>
+  <p class="muted small">برای هر اسلاید می‌توانید تصویر عریض دسکتاپ و تصویر اختصاصی موبایل بارگذاری کنید. تصویر دسکتاپ با نسبت پیشنهادی ۱۶:۵ و تصویر اختصاصی موبایل با نسبت ۱۶:۹ (پیشنهاد: ۱۰۸۰×۶۰۸ پیکسل) بهترین نتیجه را می‌دهد. تصویر موبایل اختیاری است؛ اگر آن را بعداً اضافه کنید، فقط در گوشی نمایش داده می‌شود. تصویر موبایل اختیاری است؛ اگر آن را بعداً اضافه کنید، فقط در گوشی نمایش داده می‌شود. فرمت‌های JPG، PNG و WEBP تا ۵ مگابایت پشتیبانی می‌شوند.</p>
   <p class="muted small">تا زمانی که هیچ اسلاید فعالی نداشته باشید، بنر پیش‌فرض فعلی سایت نمایش داده می‌شود.</p>
 </div>
 
@@ -37,7 +37,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
         <div class="form-grid">
           <div class="field"><label for="slide-sort">ترتیب نمایش</label><input id="slide-sort" type="number" name="sort_order" min="0" max="9999" value="<?=e($editing['sort_order']??$nextOrder)?>"><small class="help">عدد کمتر، زودتر نمایش داده می‌شود.</small></div>
           <div class="field"><label for="slide-image">تصویر بنر دسکتاپ (اختیاری)</label><input id="slide-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="desktop"><small class="help">پیشنهاد: ۱۶:۵؛ JPG، PNG یا WEBP تا ۵ مگابایت.</small></div>
-          <div class="field"><label for="slide-mobile-image">تصویر اختصاصی موبایل (اختیاری)</label><input id="slide-mobile-image" type="file" name="mobile_image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="mobile"><small class="help">قالب موبایل ۴:۵ است؛ پیشنهاد: ۱۰۸۰×۱۳۵۰ پیکسل. می‌توانید عکس را بعداً اضافه کنید.</small></div>
+          <div class="field"><label for="slide-mobile-image">تصویر اختصاصی موبایل (اختیاری)</label><input id="slide-mobile-image" type="file" name="mobile_image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="mobile"><small class="help">قالب موبایل ۱۶:۹ است؛ پیشنهاد: ۱۰۸۰×۶۰۸ پیکسل. می‌توانید عکس را بعداً اضافه کنید.</small></div>
         </div>
         <label class="check-row"><input type="checkbox" name="is_active" value="1" <?=!empty($editing['is_active'])?'checked':''?>> نمایش این اسلاید در صفحه اصلی</label>
         <div class="admin-actions">
@@ -55,7 +55,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
             </div>
           </div>
           <div class="slide-preview-column">
-            <span class="slide-preview-label">قالب موبایل · ۴:۵</span>
+            <span class="slide-preview-label">بنر موبایل · ۱۶:۹</span>
             <div class="slide-preview-frame slide-preview-frame--mobile">
               <img id="slide-preview-mobile-img" src="<?=!empty($editing['mobile_image_path'])?e(url($editing['mobile_image_path'])):''?>" alt="پیش‌نمایش بنر موبایل" <?=empty($editing['mobile_image_path'])?'hidden':''?>>
               <div id="slide-preview-mobile-empty" class="mobile-banner-template-placeholder" <?=!empty($editing['mobile_image_path'])?'hidden':''?>>
