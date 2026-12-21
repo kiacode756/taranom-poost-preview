@@ -532,7 +532,7 @@ final class AdminController {
             }
             if ($newMobileImage && $oldMobileImage !== '' && str_starts_with($oldMobileImage, '/uploads/slides/')) {
                 $oldMobileFile = APP_ROOT . $oldMobileImage;
-                if (is_file($oldMobileFile) && $oldMobileFile !== (APP_ROOT . $imagePath)) @unlink($oldMobileFile);
+                if (is_file($oldMobileFile) && $oldMobileFile !== (APP_ROOT . $mobileImagePath)) @unlink($oldMobileFile);
             }
             flash('success', $draftOnly
                 ? 'قالب بنر به‌صورت پیش‌نویس ذخیره شد. پس از افزودن تصویر، آن را فعال کنید.'
