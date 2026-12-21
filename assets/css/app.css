@@ -2924,3 +2924,135 @@ body.category-menu-open:before{
   .hero-slide-cta,
   .hero-slider-arrow { transition: none !important; }
 }
+
+
+/* v1.0.60 — desktop hero safe zones.
+   Keep the text panel inside a dedicated RTL content column and reserve
+   the outer banner gutters for the previous/next controls. */
+@media (min-width: 761px) {
+  .hero-slider {
+    position: relative !important;
+    isolation: isolate;
+  }
+
+  .hero-slide-shade {
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  .hero-slide-copy.has-copy-text {
+    position: absolute !important;
+    z-index: 3 !important;
+    top: 50% !important;
+    right: clamp(76px, 7.5vw, 108px) !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: clamp(8px, 1vw, 13px) !important;
+    width: min(42%, 500px) !important;
+    min-width: 0 !important;
+    max-width: min(500px, calc(100% - 160px)) !important;
+    max-height: calc(100% - 36px) !important;
+    margin: 0 !important;
+    padding: clamp(18px, 2.2vw, 29px) !important;
+    overflow: visible !important;
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: plaintext;
+  }
+
+  .hero-slide-copy.has-copy-text .hero-slide-title {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 !important;
+    direction: rtl !important;
+    text-align: right !important;
+    line-height: 1.65 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-slide-copy.has-copy-text .hero-slide-subtitle {
+    display: block;
+    width: 100%;
+    max-width: 100% !important;
+    margin: 0 !important;
+    direction: rtl !important;
+    text-align: right !important;
+    line-height: 1.9 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-slide-copy.has-copy-text .hero-slide-cta {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    align-self: flex-start !important;
+    min-height: 44px;
+    margin: 4px 0 0 !important;
+    padding: 10px 18px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hero-slider-arrow {
+    position: absolute !important;
+    z-index: 6 !important;
+    top: 50% !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+    pointer-events: auto !important;
+  }
+
+  .hero-slider-arrow:hover,
+  .hero-slider-arrow:focus-visible {
+    transform: translateY(-50%) scale(1.05) !important;
+  }
+
+  .hero-slider-prev {
+    right: clamp(16px, 1.8vw, 24px) !important;
+    left: auto !important;
+  }
+
+  .hero-slider-next {
+    left: clamp(16px, 1.8vw, 24px) !important;
+    right: auto !important;
+  }
+
+  .hero-slider-dots,
+  .hero-slider-count {
+    z-index: 6 !important;
+  }
+}
+
+/* Tablet landscape: narrower copy column, same reserved arrow gutters. */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .hero-slide-copy.has-copy-text {
+    right: clamp(66px, 7vw, 78px) !important;
+    width: min(44%, 390px) !important;
+    max-width: calc(100% - 140px) !important;
+    padding: 15px 17px !important;
+    gap: 7px !important;
+  }
+
+  .hero-slide-copy.has-copy-text .hero-slide-title {
+    font-size: clamp(17px, 2.15vw, 23px) !important;
+  }
+
+  .hero-slide-copy.has-copy-text .hero-slide-subtitle {
+    font-size: clamp(11px, 1.25vw, 13px) !important;
+  }
+
+  .hero-slider-arrow {
+    width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+  }
+}
