@@ -51,7 +51,7 @@ final class StoreController {
         $heroSlides = [];
         $slidesRaw = json_decode((string)setting('home_slides', '[]'), true);
         if (is_array($slidesRaw)) {
-            $heroSlides = array_values(array_filter($slidesRaw, static fn($slide) => is_array($slide) && !empty($slide['is_active']) && !empty($slide['image_path'])));
+            $heroSlides = array_values(array_filter($slidesRaw, static fn($slide) => is_array($slide) && !empty($slide['is_active']) && (!empty($slide['image_path']) || !empty($slide['mobile_image_path']))));
             usort($heroSlides, static function(array $a, array $b): int {
                 return ((int)($a['sort_order'] ?? 0) <=> (int)($b['sort_order'] ?? 0)) ?: strcmp((string)($a['id'] ?? ''), (string)($b['id'] ?? ''));
             });
