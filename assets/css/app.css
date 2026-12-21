@@ -2255,3 +2255,19 @@ body.category-menu-open:before{
   .hero-slider-next { left:8px !important; }
   .hero-slider-count { display:none !important; }
 }
+
+
+/* Mobile banner draft thumbnail in the admin slide list. */
+.slide-admin-thumb-empty {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:1px dashed var(--accent-border);
+  background:var(--cream);
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+}
+.slide-admin-thumb-empty .ui-icon { width:24px;height:24px;color:var(--green); }
