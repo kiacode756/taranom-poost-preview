@@ -13,7 +13,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
 </div>
 <div class="panel-card slide-admin-help">
   <strong>راهنمای بنر اسلایدی</strong>
-  <p class="muted small">هر تصویر یک اسلاید مستقل است. می‌توانید برای هر اسلاید تیتر، توضیح، متن دکمه و مقصد کلیک تعیین کنید. برای مقصد کشور، کشور سازنده محصولات را نیز در فرم محصول ثبت کنید. تصویر پیشنهادی عریض با نسبت حدود ۱۶:۵ است؛ فرمت‌های JPG، PNG و WEBP تا ۵ مگابایت پشتیبانی می‌شوند. حداکثر ۲۰ اسلاید قابل مدیریت است.</p>
+  <p class="muted small">برای هر اسلاید می‌توانید تصویر عریض دسکتاپ و تصویر اختصاصی موبایل بارگذاری کنید. تصویر دسکتاپ با نسبت پیشنهادی ۱۶:۵ و تصویر موبایل با نسبت ۴:۵ (پیشنهاد: ۱۰۸۰×۱۳۵۰ پیکسل) بهترین نتیجه را می‌دهد. تصویر موبایل اختیاری است؛ اگر آن را بعداً اضافه کنید، فقط در گوشی نمایش داده می‌شود. فرمت‌های JPG، PNG و WEBP تا ۵ مگابایت پشتیبانی می‌شوند.</p>
   <p class="muted small">تا زمانی که هیچ اسلاید فعالی نداشته باشید، بنر پیش‌فرض فعلی سایت نمایش داده می‌شود.</p>
 </div>
 
@@ -36,7 +36,8 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
         </div>
         <div class="form-grid">
           <div class="field"><label for="slide-sort">ترتیب نمایش</label><input id="slide-sort" type="number" name="sort_order" min="0" max="9999" value="<?=e($editing['sort_order']??$nextOrder)?>"><small class="help">عدد کمتر، زودتر نمایش داده می‌شود.</small></div>
-          <div class="field"><label for="slide-image">تصویر بنر <?= $editing ? '(در صورت نیاز به تعویض)' : '*' ?></label><input id="slide-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview <?= $editing ? '' : 'required' ?>><small class="help">JPG، PNG یا WEBP؛ حداکثر ۵ مگابایت.</small></div>
+          <div class="field"><label for="slide-image">تصویر بنر دسکتاپ (اختیاری)</label><input id="slide-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="desktop"><small class="help">پیشنهاد: ۱۶:۵؛ JPG، PNG یا WEBP تا ۵ مگابایت.</small></div>
+          <div class="field"><label for="slide-mobile-image">تصویر اختصاصی موبایل (اختیاری)</label><input id="slide-mobile-image" type="file" name="mobile_image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="mobile"><small class="help">قالب موبایل ۴:۵ است؛ پیشنهاد: ۱۰۸۰×۱۳۵۰ پیکسل. می‌توانید عکس را بعداً اضافه کنید.</small></div>
         </div>
         <label class="check-row"><input type="checkbox" name="is_active" value="1" <?=!$editing || !empty($editing['is_active'])?'checked':''?>> نمایش این اسلاید در صفحه اصلی</label>
         <div class="admin-actions">
@@ -45,10 +46,25 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
         </div>
       </div>
       <div class="slide-preview-wrap">
-        <span class="slide-preview-label">پیش‌نمایش تصویر</span>
-        <div class="slide-preview-frame">
-          <img id="slide-preview-img" src="<?=!empty($editing['image_path'])?e(url($editing['image_path'])):''?>" alt="پیش‌نمایش بنر" <?=empty($editing['image_path'])?'hidden':''?>>
-          <div class="slide-preview-empty" <?=!empty($editing['image_path'])?'hidden':''?>><?=uiIcon('image-plus')?><span>تصویر بنر را انتخاب کنید</span></div>
+        <div class="slide-preview-pair">
+          <div class="slide-preview-column">
+            <span class="slide-preview-label">پیش‌نمایش دسکتاپ · ۱۶:۵</span>
+            <div class="slide-preview-frame">
+              <img id="slide-preview-desktop-img" src="<?=!empty($editing['image_path'])?e(url($editing['image_path'])):''?>" alt="پیش‌نمایش بنر دسکتاپ" <?=empty($editing['image_path'])?'hidden':''?>>
+              <div id="slide-preview-desktop-empty" class="slide-preview-empty" <?=!empty($editing['image_path'])?'hidden':''?>><?=uiIcon('image-plus')?><span>تصویر عریض را انتخاب کنید</span></div>
+            </div>
+          </div>
+          <div class="slide-preview-column">
+            <span class="slide-preview-label">قالب موبایل · ۴:۵</span>
+            <div class="slide-preview-frame slide-preview-frame--mobile">
+              <img id="slide-preview-mobile-img" src="<?=!empty($editing['mobile_image_path'])?e(url($editing['mobile_image_path'])):''?>" alt="پیش‌نمایش بنر موبایل" <?=empty($editing['mobile_image_path'])?'hidden':''?>>
+              <div id="slide-preview-mobile-empty" class="mobile-banner-template-placeholder" <?=!empty($editing['mobile_image_path'])?'hidden':''>
+                <span class="mobile-banner-template-brand">TARANOM POOST</span>
+                <div class="mobile-banner-template-photo"><?=uiIcon('image-plus')?><strong>جای عکس محصول</strong><small>عکس را بعداً اینجا بارگذاری کن</small></div>
+                <div class="mobile-banner-template-copy"><strong><?=e($editing['title']??'عنوان بنر شما')?></strong><span><?=e($editing['subtitle']??'توضیح کوتاه بنر در این قسمت نمایش داده می‌شود.')?></span><em><?=e($editing['button_text']??'مشاهده محصولات')?></em></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -64,10 +80,11 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
   <div class="slide-admin-list">
     <?php foreach($slides as $index=>$slide):?>
       <article class="slide-admin-item">
-        <img class="slide-admin-thumb" src="<?=e(url($slide['image_path']))?>" alt="<?=e($slide['alt_text']??'')?>">
+        <img class="slide-admin-thumb" src="<?=e(url((string)($slide['image_path']??'') !== '' ? $slide['image_path'] : ($slide['mobile_image_path']??'')))?>" alt="<?=e($slide['alt_text']??'')?>">
         <div class="slide-admin-info">
           <strong><?=e($slide['title']!==''?$slide['title']:'اسلاید بدون تیتر')?></strong>
           <span class="muted small">ترتیب: <?=e($slide['sort_order']??0)?> · <?=!empty($slide['is_active'])?'فعال':'غیرفعال'?></span>
+          <span class="muted small"><?=!empty($slide['mobile_image_path'])?'نسخه موبایل اختصاصی آماده است':'نسخه موبایل: استفاده از تصویر دسکتاپ تا زمان بارگذاری عکس موبایل'?></span>
           <?php if(!empty($slide['country_target'])):?><span class="muted small">کشور مقصد: <?=e(match((string)$slide['country_target']) {'iran'=>'ایران','korea'=>'کره جنوبی','other'=>'سایر کشورها',default=>'نامشخص'})?></span><?php endif;?>
           <?php if(!empty($slide['subtitle'])):?><span class="slide-admin-subtitle"><?=e($slide['subtitle'])?></span><?php endif;?>
           <span class="muted small slide-admin-link" dir="ltr"><?=e($slide['link_url']??'/shop')?></span>
