@@ -11,7 +11,7 @@
       $mobileImage = trim((string)($slide['mobile_image_path'] ?? ''));
       $fallbackImage = $desktopImage !== '' ? $desktopImage : $mobileImage;
     ?>
-      <a class="hero-slide<?=$slideIndex===0?' is-active':''?><?=$mobileImage!==''?' has-mobile-image':''?>" href="<?=e($slideHref)?>" data-hero-slide aria-hidden="<?=$slideIndex===0?'false':'true'?>" tabindex="<?=$slideIndex===0?'0':'-1'?>" aria-label="<?=e($slideTitle!==''?$slideTitle:($slide['alt_text']??'مشاهده محصولات'))?>">
+      <a class="hero-slide<?=$slideIndex===0?' is-active':''?><?=$desktopImage!==''?' has-desktop-image':''?><?=$mobileImage!==''?' has-mobile-image':''?>" href="<?=e($slideHref)?>" data-hero-slide aria-hidden="<?=$slideIndex===0?'false':'true'?>" tabindex="<?=$slideIndex===0?'0':'-1'?>" aria-label="<?=e($slideTitle!==''?$slideTitle:($slide['alt_text']??'مشاهده محصولات'))?>">
         <picture class="hero-slide-media">
           <?php if($mobileImage!==''):?><source media="(max-width: 760px)" srcset="<?=e(url($mobileImage))?>"><?php endif;?>
           <img class="hero-slide-image" src="<?=e(url($fallbackImage))?>" alt="<?=e($slide['alt_text']??'بنر ترنم پوست')?>" <?= $slideIndex===0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
