@@ -424,7 +424,7 @@ final class AdminController {
     private static function heroSlides(): array {
         $decoded = json_decode((string)setting('home_slides', '[]'), true);
         if (!is_array($decoded)) return [];
-        $slides = array_values(array_filter($decoded, static fn($slide) => is_array($slide) && !empty($slide['id']) && (!empty($slide['image_path']) || !empty($slide['mobile_image_path']))));
+        $slides = array_values(array_filter($decoded, static fn($slide) => is_array($slide) && !empty($slide['id'])));
         usort($slides, static function(array $a, array $b): int {
             return ((int)($a['sort_order'] ?? 0) <=> (int)($b['sort_order'] ?? 0)) ?: strcmp((string)$a['id'], (string)$b['id']);
         });
@@ -502,7 +502,8 @@ final class AdminController {
             $newMobileImage = safeUpload($uploadedMobile, 'slides');
             $imagePath = $newImage ?: $oldImage;
             $mobileImagePath = $newMobileImage ?: $oldMobileImage;
-            if ($imagePath === '' && $mobileImagePath === '') throw new InvalidArgumentException('برای اسلاید، حداقل تصویر دسکتاپ یا تصویر موبایل را انتخاب کنید.');
+            $draftOnly = $imagePath === '' && $mobileImagePath === '';
+            if ($draftOnly) $isActive = 0;
             if ($alt === '') $alt = $title !== '' ? $title : 'بنر اسلایدی ترنم پوست';
 
             $record = [
@@ -533,7 +534,9 @@ final class AdminController {
                 $oldMobileFile = APP_ROOT . $oldMobileImage;
                 if (is_file($oldMobileFile) && $oldMobileFile !== (APP_ROOT . $imagePath)) @unlink($oldMobileFile);
             }
-            flash('success', $existingIndex !== null ? 'اسلاید ویرایش شد.' : 'اسلاید جدید اضافه شد.');
+            flash('success', $draftOnly
+                ? 'قالب بنر به‌صورت پیش‌نویس ذخیره شد. پس از افزودن تصویر، آن را فعال کنید.'
+                : ($existingIndex !== null ? 'اسلاید ویرایش شد.' : 'اسلاید جدید اضافه شد.'));
         } catch (Throwable $e) {
             if ($newImage && str_starts_with($newImage, '/uploads/slides/')) { $newFile = APP_ROOT . $newImage; if (is_file($newFile)) @unlink($newFile); }
             if ($newMobileImage && str_starts_with($newMobileImage, '/uploads/slides/')) { $newMobileFile = APP_ROOT . $newMobileImage; if (is_file($newMobileFile)) @unlink($newMobileFile); }
