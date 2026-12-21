@@ -302,8 +302,9 @@
         const file = input.files && input.files[0];
         if (!file) return;
         const frame = input.closest('.slide-editor-form');
-        const image = frame ? frame.querySelector('#slide-preview-img') : null;
-        const empty = frame ? frame.querySelector('.slide-preview-empty') : null;
+        const target = input.dataset.slideImagePreview || 'desktop';
+        const image = frame ? frame.querySelector(`#slide-preview-${target}-img`) : null;
+        const empty = frame ? frame.querySelector(`#slide-preview-${target}-empty`) : null;
         if (!image) return;
         if (image.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
         image.dataset.objectUrl = URL.createObjectURL(file);
