@@ -36,8 +36,8 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
         </div>
         <div class="form-grid">
           <div class="field"><label for="slide-sort">ترتیب نمایش</label><input id="slide-sort" type="number" name="sort_order" min="0" max="9999" value="<?=e($editing['sort_order']??$nextOrder)?>"><small class="help">عدد کمتر، زودتر نمایش داده می‌شود.</small></div>
-          <div class="field"><label for="slide-image">تصویر بنر دسکتاپ (اختیاری)</label><input id="slide-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="desktop"><small class="help">پیشنهاد: ۱۶:۵؛ JPG، PNG یا WEBP تا ۵ مگابایت.</small></div>
-          <div class="field"><label for="slide-mobile-image">تصویر اختصاصی موبایل (اختیاری)</label><input id="slide-mobile-image" type="file" name="mobile_image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="mobile"><small class="help">قالب موبایل ۱۶:۹ است؛ پیشنهاد: ۱۰۸۰×۶۰۸ پیکسل. می‌توانید عکس را بعداً اضافه کنید.</small></div>
+          <div class="field"><label for="slide-image">تصویر اصلی بنر (برای همه دستگاه‌ها)</label><input id="slide-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="desktop"><small class="help">یک تصویر کافی است و در موبایل، تبلت و دسکتاپ به‌صورت واکنش‌گرا نمایش داده می‌شود. JPG، PNG یا WEBP تا ۵ مگابایت.</small></div>
+          <div class="field"><label for="slide-mobile-image">تصویر جایگزین موبایل (اختیاری)</label><input id="slide-mobile-image" type="file" name="mobile_image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="mobile"><small class="help">فقط در صورت نیاز به کادربندی متفاوت برای گوشی بارگذاری کنید؛ در غیر این صورت همان تصویر اصلی استفاده می‌شود.</small></div>
         </div>
         <label class="check-row"><input type="checkbox" name="is_active" value="1" <?=!empty($editing['is_active'])?'checked':''?>> نمایش این اسلاید در صفحه اصلی</label>
         <div class="admin-actions">
@@ -48,14 +48,14 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
       <div class="slide-preview-wrap">
         <div class="slide-preview-pair">
           <div class="slide-preview-column">
-            <span class="slide-preview-label">پیش‌نمایش دسکتاپ · ۱۶:۵</span>
+            <span class="slide-preview-label">پیش‌نمایش دسکتاپ</span>
             <div class="slide-preview-frame">
               <img id="slide-preview-desktop-img" src="<?=!empty($editing['image_path'])?e(url($editing['image_path'])):''?>" alt="پیش‌نمایش بنر دسکتاپ" <?=empty($editing['image_path'])?'hidden':''?>>
               <div id="slide-preview-desktop-empty" class="slide-preview-empty" <?=!empty($editing['image_path'])?'hidden':''?>><?=uiIcon('image-plus')?><span>تصویر عریض را انتخاب کنید</span></div>
             </div>
           </div>
           <div class="slide-preview-column">
-            <span class="slide-preview-label">بنر موبایل · ۱۶:۹</span>
+            <span class="slide-preview-label">پیش‌نمایش موبایل</span>
             <div class="slide-preview-frame slide-preview-frame--mobile">
               <img id="slide-preview-mobile-img" src="<?=!empty($editing['mobile_image_path'])?e(url($editing['mobile_image_path'])):''?>" alt="پیش‌نمایش بنر موبایل" <?=empty($editing['mobile_image_path'])?'hidden':''?>>
               <div id="slide-preview-mobile-empty" class="mobile-banner-template-placeholder" <?=!empty($editing['mobile_image_path'])?'hidden':''?>>
