@@ -18,11 +18,11 @@
         </picture>
         <span class="hero-slide-shade" aria-hidden="true"></span>
         <?php if($slideTitle!=='' || $slideSubtitle!=='' || $slideButton!==''):?>
-          <span class="hero-slide-copy<?=($slideTitle!=='' || $slideSubtitle!=='')?' has-copy-text':''? dir="rtl" lang="fa">">
+          <div class="hero-slide-copy<?=($slideTitle !== '' || $slideSubtitle !== '') ? ' has-copy-text' : '' ?>" dir="rtl" lang="fa">
             <?php if($slideTitle!==''):?><strong class="hero-slide-title"><?=e($slideTitle)?></strong><?php endif;?>
             <?php if($slideSubtitle!==''):?><span class="hero-slide-subtitle"><?=e($slideSubtitle)?></span><?php endif;?>
             <?php if($slideButton!==''):?><span class="hero-slide-cta"><?=e($slideButton)?> <?=uiIcon('arrow-left')?></span><?php endif;?>
-          </span>
+          </div>
         <?php endif;?>
       </a>
     <?php endforeach;?>
