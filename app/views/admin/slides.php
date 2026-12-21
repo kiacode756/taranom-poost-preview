@@ -84,7 +84,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
         <div class="slide-admin-info">
           <strong><?=e($slide['title']!==''?$slide['title']:'اسلاید بدون تیتر')?></strong>
           <span class="muted small">ترتیب: <?=e($slide['sort_order']??0)?> · <?=!empty($slide['is_active'])?'فعال':'غیرفعال'?></span>
-          <span class="muted small"><?=!empty($slide['mobile_image_path'])?'نسخه موبایل اختصاصی آماده است':'نسخه موبایل: استفاده از تصویر دسکتاپ تا زمان بارگذاری عکس موبایل'?></span>
+          <span class="muted small"><?=empty($slide['image_path'])&&empty($slide['mobile_image_path'])?'پیش‌نویس: تا بارگذاری تصویر در سایت نمایش داده نمی‌شود':(!empty($slide['mobile_image_path'])?'تصویر اختصاصی موبایل آماده است':'موبایل فعلاً از تصویر دسکتاپ استفاده می‌کند')?></span>
           <?php if(!empty($slide['country_target'])):?><span class="muted small">کشور مقصد: <?=e(match((string)$slide['country_target']) {'iran'=>'ایران','korea'=>'کره جنوبی','other'=>'سایر کشورها',default=>'نامشخص'})?></span><?php endif;?>
           <?php if(!empty($slide['subtitle'])):?><span class="slide-admin-subtitle"><?=e($slide['subtitle'])?></span><?php endif;?>
           <span class="muted small slide-admin-link" dir="ltr"><?=e($slide['link_url']??'/shop')?></span>
