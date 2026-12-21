@@ -3681,3 +3681,149 @@ body.category-menu-open:before{
   background: var(--green-dark, #344333) !important;
   border-color: var(--green-dark, #344333) !important;
 }
+
+
+/* v1.0.68 — hard-remove hero white gutters and CTA backplate.
+   Final override for legacy hero rules that previously forced cream/white layers. */
+.hero-slider,
+.hero-slider-track,
+.hero-slide,
+.hero-slide-media,
+.hero-slide-image {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.hero-slider {
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+
+.hero-slide,
+.hero-slide.is-active {
+  overflow: hidden !important;
+}
+
+.hero-slide-media {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  line-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.hero-slide-image {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+.hero-slide-shade {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+.hero-slide-copy,
+.hero-slide-copy.has-copy-text,
+.hero-slide-copy:not(.has-copy-text) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.hero-slide .hero-slide-copy .hero-slide-cta,
+.hero-slide .hero-slide-copy:not(.has-copy-text) .hero-slide-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-height: 42px !important;
+  padding: 9px 18px !important;
+  margin: 5px 0 0 !important;
+  border: 1px solid #5b7354 !important;
+  border-radius: 999px !important;
+  background: #5b7354 !important;
+  background-color: #5b7354 !important;
+  background-image: none !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  box-shadow: 0 4px 12px rgba(28,42,30,.16) !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+}
+
+.hero-slide .hero-slide-copy .hero-slide-cta::before,
+.hero-slide .hero-slide-copy .hero-slide-cta::after {
+  content: none !important;
+  display: none !important;
+}
+
+.hero-slide:hover .hero-slide-copy .hero-slide-cta,
+.hero-slide:focus-visible .hero-slide-copy .hero-slide-cta,
+.hero-slide .hero-slide-copy .hero-slide-cta:hover {
+  border-color: #344333 !important;
+  background: #344333 !important;
+  background-color: #344333 !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+@media (min-width: 761px) {
+  .hero-slide-copy.has-copy-text {
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-slide-media,
+  .hero-slide-image {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  .hero-slide-copy,
+  .hero-slide-copy.has-copy-text,
+  .hero-slide-copy:not(.has-copy-text) {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 10px 12px 12px !important;
+  }
+
+  .hero-slide .hero-slide-copy .hero-slide-cta {
+    min-height: 39px !important;
+    padding: 8px 15px !important;
+    margin-top: 4px !important;
+  }
+}
