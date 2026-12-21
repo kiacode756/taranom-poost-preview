@@ -2271,3 +2271,25 @@ body.category-menu-open:before{
   text-align:center;
 }
 .slide-admin-thumb-empty .ui-icon { width:24px;height:24px;color:var(--green); }
+
+
+/* Ensure a dedicated mobile artwork uses an actual 4:5 viewport, not the source file's intrinsic ratio. */
+@media (max-width:760px) {
+  .hero-slide.has-mobile-image .hero-slide-media {
+    aspect-ratio:4/5;
+  }
+  .hero-slide.has-mobile-image .hero-slide-image {
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+    aspect-ratio:auto !important;
+    object-fit:cover !important;
+  }
+}
+@media (min-width:761px) {
+  .hero-slide.has-mobile-image:not(.has-desktop-image) .hero-slide-image {
+    object-fit:contain;
+    background:var(--cream);
+  }
+}
