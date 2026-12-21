@@ -2136,3 +2136,122 @@ body.category-menu-open:before{
     gap:0;
   }
 }
+
+
+/* v1.0.56 — Dedicated 4:5 mobile banner template for homepage slides. */
+.slide-preview-pair {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(145px,190px);
+  align-items:start;
+  gap:14px;
+}
+.slide-preview-column { min-width:0; }
+.slide-preview-frame--mobile { aspect-ratio:4/5; max-width:220px; }
+.slide-preview-frame--mobile > img { object-fit:cover; }
+.mobile-banner-template-placeholder {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:10px;
+  overflow:hidden;
+  background:linear-gradient(155deg,#f6f8f2 0%,#e7ede4 53%,#f8f6ef 100%);
+  color:#4d5b47;
+}
+.mobile-banner-template-placeholder[hidden] { display:none !important; }
+.mobile-banner-template-brand {
+  flex:0 0 auto;
+  text-align:center;
+  font:800 8px/1.5 Arial,sans-serif;
+  letter-spacing:2px;
+  color:#74816d;
+}
+.mobile-banner-template-photo {
+  display:flex;
+  flex:1 1 auto;
+  min-height:0;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+  border:1px dashed rgba(91,115,84,.5);
+  border-radius:12px;
+  background:rgba(255,255,255,.62);
+  color:#788572;
+  text-align:center;
+}
+.mobile-banner-template-photo .ui-icon { width:25px;height:25px; }
+.mobile-banner-template-photo strong { font-size:10px; }
+.mobile-banner-template-photo small { font-size:8px; }
+.mobile-banner-template-copy {
+  display:flex;
+  flex:0 0 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  min-width:0;
+  text-align:right;
+}
+.mobile-banner-template-copy strong { max-width:100%;font-size:10px;line-height:1.6;color:#3e4b39; }
+.mobile-banner-template-copy span { max-width:100%;font-size:8px;line-height:1.6;color:#74816d; }
+.mobile-banner-template-copy em {
+  display:inline-flex;
+  margin-top:3px;
+  padding:3px 9px;
+  border-radius:99px;
+  background:#68775f;
+  color:#fff;
+  font-size:8px;
+  font-style:normal;
+}
+@media(max-width:760px) {
+  .slide-preview-pair { grid-template-columns:minmax(0,1fr) 142px; gap:9px; }
+  .slide-preview-frame--mobile { max-width:142px; }
+  .slide-preview-label { font-size:10px; }
+  .mobile-banner-template-placeholder { padding:7px; gap:5px; }
+  .mobile-banner-template-brand { font-size:7px; }
+}
+@media(max-width:420px) {
+  .slide-preview-pair { grid-template-columns:minmax(0,1fr) 116px; }
+  .slide-preview-frame--mobile { max-width:116px; }
+}
+
+/* On phones, a separately uploaded 4:5 asset becomes the banner image.
+   If none exists, the desktop image remains visible without forced cropping. */
+@media(max-width:760px) {
+  .hero-slider { height:auto !important; min-height:0 !important; aspect-ratio:auto !important; }
+  .hero-slider-track { position:relative !important; inset:auto !important; }
+  .hero-slide {
+    position:relative !important; inset:auto !important; display:none !important;
+    width:100%; height:auto !important; min-height:0 !important;
+    opacity:1 !important; visibility:visible !important; pointer-events:none !important;
+    transition:none !important;
+  }
+  .hero-slide.is-active { display:flex !important; flex-direction:column; pointer-events:auto !important; }
+  .hero-slide-media { position:relative; display:block; width:100%; min-width:0; line-height:0; overflow:hidden; background:var(--cream); }
+  .hero-slide-image {
+    position:relative !important; inset:auto !important; display:block;
+    width:100% !important; height:auto !important; max-height:none !important;
+    aspect-ratio:auto !important; object-fit:contain !important; object-position:center;
+  }
+  .hero-slide.has-mobile-image .hero-slide-image { aspect-ratio:4/5 !important; object-fit:cover !important; }
+  .hero-slide-shade { display:none !important; }
+  .hero-slide-copy, .hero-slide-copy.has-copy-text {
+    position:relative !important; inset:auto !important; top:auto !important; right:auto !important;
+    bottom:auto !important; left:auto !important; transform:none !important;
+    display:flex !important; flex-direction:column; align-items:flex-start !important;
+    justify-content:center; width:100% !important; max-width:none !important; max-height:none !important;
+    overflow:visible !important; gap:6px; margin:0 !important; padding:13px 15px 15px !important;
+    border-top:1px solid var(--line); border-radius:0 0 16px 16px;
+    background:linear-gradient(180deg,#fbfcf8 0%,#f0f3ed 100%) !important;
+    box-shadow:none !important; text-align:right;
+  }
+  .hero-slide-title { font-size:clamp(16px,4.6vw,20px) !important; line-height:1.65 !important; }
+  .hero-slide-subtitle { max-width:100%; font-size:12px !important; line-height:1.85 !important; }
+  .hero-slide-cta { position:static !important; min-height:38px; margin:3px 0 0 !important; padding:8px 13px; font-size:11px; }
+  .hero-slider-arrow { top:35% !important; width:34px; height:34px; }
+  .hero-slider-prev { right:8px !important; }
+  .hero-slider-next { left:8px !important; }
+  .hero-slider-count { display:none !important; }
+}
