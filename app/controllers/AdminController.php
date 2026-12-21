@@ -424,7 +424,7 @@ final class AdminController {
     private static function heroSlides(): array {
         $decoded = json_decode((string)setting('home_slides', '[]'), true);
         if (!is_array($decoded)) return [];
-        $slides = array_values(array_filter($decoded, static fn($slide) => is_array($slide) && !empty($slide['id']) && !empty($slide['image_path'])));
+        $slides = array_values(array_filter($decoded, static fn($slide) => is_array($slide) && !empty($slide['id']) && (!empty($slide['image_path']) || !empty($slide['mobile_image_path']))));
         usort($slides, static function(array $a, array $b): int {
             return ((int)($a['sort_order'] ?? 0) <=> (int)($b['sort_order'] ?? 0)) ?: strcmp((string)$a['id'], (string)$b['id']);
         });
@@ -492,12 +492,17 @@ final class AdminController {
         if ($sortOrder < 0 || $sortOrder > 9999) { flash('error', 'ترتیب نمایش باید بین صفر تا ۹۹۹۹ باشد.'); redirect('/admin/slides'.($id!==''?'?id='.rawurlencode($id):'')); }
 
         $oldImage = $existingIndex !== null ? (string)($slides[$existingIndex]['image_path'] ?? '') : '';
+        $oldMobileImage = $existingIndex !== null ? (string)($slides[$existingIndex]['mobile_image_path'] ?? '') : '';
         $newImage = null;
+        $newMobileImage = null;
         try {
             $uploaded = $_FILES['image'] ?? [];
             $newImage = safeUpload($uploaded, 'slides');
+            $uploadedMobile = $_FILES['mobile_image'] ?? [];
+            $newMobileImage = safeUpload($uploadedMobile, 'slides');
             $imagePath = $newImage ?: $oldImage;
-            if ($imagePath === '') throw new InvalidArgumentException('برای اسلاید جدید انتخاب تصویر الزامی است.');
+            $mobileImagePath = $newMobileImage ?: $oldMobileImage;
+            if ($imagePath === '' && $mobileImagePath === '') throw new InvalidArgumentException('برای اسلاید، حداقل تصویر دسکتاپ یا تصویر موبایل را انتخاب کنید.');
             if ($alt === '') $alt = $title !== '' ? $title : 'بنر اسلایدی ترنم پوست';
 
             $record = [
@@ -509,6 +514,7 @@ final class AdminController {
                 'manual_link_url' => $manualLink,
                 'link_url' => $link,
                 'image_path' => $imagePath,
+                'mobile_image_path' => $mobileImagePath,
                 'alt_text' => $alt,
                 'sort_order' => $sortOrder,
                 'is_active' => $isActive,
@@ -523,9 +529,14 @@ final class AdminController {
                 $oldFile = APP_ROOT . $oldImage;
                 if (is_file($oldFile)) @unlink($oldFile);
             }
+            if ($newMobileImage && $oldMobileImage !== '' && str_starts_with($oldMobileImage, '/uploads/slides/')) {
+                $oldMobileFile = APP_ROOT . $oldMobileImage;
+                if (is_file($oldMobileFile) && $oldMobileFile !== (APP_ROOT . $imagePath)) @unlink($oldMobileFile);
+            }
             flash('success', $existingIndex !== null ? 'اسلاید ویرایش شد.' : 'اسلاید جدید اضافه شد.');
         } catch (Throwable $e) {
             if ($newImage && str_starts_with($newImage, '/uploads/slides/')) { $newFile = APP_ROOT . $newImage; if (is_file($newFile)) @unlink($newFile); }
+            if ($newMobileImage && str_starts_with($newMobileImage, '/uploads/slides/')) { $newMobileFile = APP_ROOT . $newMobileImage; if (is_file($newMobileFile)) @unlink($newMobileFile); }
             logApp('Hero slide save failed: '.$e->getMessage());
             flash('error', $e instanceof InvalidArgumentException ? $e->getMessage() : 'ذخیره اسلاید انجام نشد. گزارش خطا ثبت شد.');
         }
@@ -545,8 +556,10 @@ final class AdminController {
         if (!$removed) { flash('error', 'اسلاید موردنظر پیدا نشد.'); redirect('/admin/slides'); }
         try {
             self::saveHeroSlides($remaining);
-            $path = (string)($removed['image_path'] ?? '');
-            if (str_starts_with($path, '/uploads/slides/')) { $file = APP_ROOT . $path; if (is_file($file)) @unlink($file); }
+            $paths = array_unique([(string)($removed['image_path'] ?? ''), (string)($removed['mobile_image_path'] ?? '')]);
+            foreach ($paths as $path) {
+                if (str_starts_with($path, '/uploads/slides/')) { $file = APP_ROOT . $path; if (is_file($file)) @unlink($file); }
+            }
             flash('success', 'اسلاید حذف شد.');
         } catch (Throwable $e) {
             logApp('Hero slide delete failed: '.$e->getMessage());
