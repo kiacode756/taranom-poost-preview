@@ -2146,7 +2146,7 @@ body.category-menu-open:before{
   gap:14px;
 }
 .slide-preview-column { min-width:0; }
-.slide-preview-frame--mobile { aspect-ratio:4/5; max-width:220px; }
+.slide-preview-frame--mobile { aspect-ratio:16/9; max-width:220px; }
 .slide-preview-frame--mobile > img { object-fit:cover; }
 .mobile-banner-template-placeholder {
   position:absolute;
@@ -2276,7 +2276,7 @@ body.category-menu-open:before{
 /* Ensure a dedicated mobile artwork uses an actual 4:5 viewport, not the source file's intrinsic ratio. */
 @media (max-width:760px) {
   .hero-slide.has-mobile-image .hero-slide-media {
-    aspect-ratio:4/5;
+    aspect-ratio:16/9;
   }
   .hero-slide.has-mobile-image .hero-slide-image {
     position:absolute !important;
@@ -2284,7 +2284,8 @@ body.category-menu-open:before{
     width:100% !important;
     height:100% !important;
     aspect-ratio:auto !important;
-    object-fit:cover !important;
+    object-fit:contain !important;
+    background:var(--cream);
   }
 }
 @media (min-width:761px) {
