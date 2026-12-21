@@ -7,9 +7,15 @@
       $slideTitle = trim((string)($slide['title'] ?? ''));
       $slideSubtitle = trim((string)($slide['subtitle'] ?? ''));
       $slideButton = trim((string)($slide['button_text'] ?? ''));
+      $desktopImage = trim((string)($slide['image_path'] ?? ''));
+      $mobileImage = trim((string)($slide['mobile_image_path'] ?? ''));
+      $fallbackImage = $desktopImage !== '' ? $desktopImage : $mobileImage;
     ?>
-      <a class="hero-slide<?=$slideIndex===0?' is-active':''?>" href="<?=e($slideHref)?>" data-hero-slide aria-hidden="<?=$slideIndex===0?'false':'true'?>" tabindex="<?=$slideIndex===0?'0':'-1'?>" aria-label="<?=e($slideTitle!==''?$slideTitle:($slide['alt_text']??'مشاهده محصولات'))?>">
-        <img class="hero-slide-image" src="<?=e(url((string)$slide['image_path']))?>" alt="<?=e($slide['alt_text']??'بنر ترنم پوست')?>" <?= $slideIndex===0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+      <a class="hero-slide<?=$slideIndex===0?' is-active':''?><?=$mobileImage!==''?' has-mobile-image':''?>" href="<?=e($slideHref)?>" data-hero-slide aria-hidden="<?=$slideIndex===0?'false':'true'?>" tabindex="<?=$slideIndex===0?'0':'-1'?>" aria-label="<?=e($slideTitle!==''?$slideTitle:($slide['alt_text']??'مشاهده محصولات'))?>">
+        <picture class="hero-slide-media">
+          <?php if($mobileImage!==''):?><source media="(max-width: 760px)" srcset="<?=e(url($mobileImage))?>"><?php endif;?>
+          <img class="hero-slide-image" src="<?=e(url($fallbackImage))?>" alt="<?=e($slide['alt_text']??'بنر ترنم پوست')?>" <?= $slideIndex===0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>>
+        </picture>
         <span class="hero-slide-shade" aria-hidden="true"></span>
         <?php if($slideTitle!=='' || $slideSubtitle!=='' || $slideButton!==''):?>
           <span class="hero-slide-copy<?=($slideTitle!=='' || $slideSubtitle!=='')?' has-copy-text':''?>">
