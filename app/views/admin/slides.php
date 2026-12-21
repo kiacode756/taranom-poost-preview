@@ -39,7 +39,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
           <div class="field"><label for="slide-image">تصویر بنر دسکتاپ (اختیاری)</label><input id="slide-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="desktop"><small class="help">پیشنهاد: ۱۶:۵؛ JPG، PNG یا WEBP تا ۵ مگابایت.</small></div>
           <div class="field"><label for="slide-mobile-image">تصویر اختصاصی موبایل (اختیاری)</label><input id="slide-mobile-image" type="file" name="mobile_image" accept="image/jpeg,image/png,image/webp" data-slide-image-preview="mobile"><small class="help">قالب موبایل ۴:۵ است؛ پیشنهاد: ۱۰۸۰×۱۳۵۰ پیکسل. می‌توانید عکس را بعداً اضافه کنید.</small></div>
         </div>
-        <label class="check-row"><input type="checkbox" name="is_active" value="1" <?=!$editing || !empty($editing['is_active'])?'checked':''?>> نمایش این اسلاید در صفحه اصلی</label>
+        <label class="check-row"><input type="checkbox" name="is_active" value="1" <?=!empty($editing['is_active'])?'checked':''?>> نمایش این اسلاید در صفحه اصلی</label>
         <div class="admin-actions">
           <button class="btn" type="submit"><?=$editing?'ذخیره تغییرات':'افزودن اسلاید'?></button>
           <?php if($editing):?><a class="btn btn-outline" href="<?=e(url('/admin/slides'))?>">انصراف از ویرایش</a><?php endif;?>
@@ -80,7 +80,7 @@ foreach ($slides as $slideRow) $nextOrder = max($nextOrder, (int)($slideRow['sor
   <div class="slide-admin-list">
     <?php foreach($slides as $index=>$slide):?>
       <article class="slide-admin-item">
-        <img class="slide-admin-thumb" src="<?=e(url((string)($slide['image_path']??'') !== '' ? $slide['image_path'] : ($slide['mobile_image_path']??'')))?>" alt="<?=e($slide['alt_text']??'')?>">
+        <?php if(!empty($slide['image_path']) || !empty($slide['mobile_image_path'])): ?><img class="slide-admin-thumb" src="<?=e(url((string)(!empty($slide['image_path']) ? $slide['image_path'] : $slide['mobile_image_path'])))?>" alt="<?=e($slide['alt_text']??'')?>"><?php else: ?><div class="slide-admin-thumb slide-admin-thumb-empty"><?=uiIcon('image-plus')?><span>قالب بدون تصویر</span></div><?php endif;?>
         <div class="slide-admin-info">
           <strong><?=e($slide['title']!==''?$slide['title']:'اسلاید بدون تیتر')?></strong>
           <span class="muted small">ترتیب: <?=e($slide['sort_order']??0)?> · <?=!empty($slide['is_active'])?'فعال':'غیرفعال'?></span>
