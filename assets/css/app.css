@@ -3628,3 +3628,56 @@ body.category-menu-open:before{
     background: var(--green, #344333) !important;
   }
 }
+
+
+/* v1.0.67 — remove white wash and copy-card from desktop hero slides */
+.hero-slider,
+.hero-slider-track,
+.hero-slide,
+.hero-slide-media {
+  background: transparent !important;
+}
+
+/* The pale white veil was washing out the right edge of uploaded banners. */
+.hero-slide-shade {
+  background: transparent !important;
+}
+
+/* Text sits directly on the banner; no white panel behind the copy or CTA. */
+.hero-slide-copy,
+.hero-slide-copy.has-copy-text,
+.hero-slide-copy:not(.has-copy-text) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (min-width: 761px) {
+  .hero-slide-copy.has-copy-text {
+    padding: 0 !important;
+  }
+
+  .hero-slide-copy.has-copy-text > .hero-slide-title,
+  .hero-slide-copy.has-copy-text > .hero-slide-subtitle {
+    text-shadow: 0 1px 7px rgba(255, 255, 255, .48);
+  }
+}
+
+/* Keep the CTA itself clearly colored, with no white backplate. */
+.hero-slide-cta,
+.hero-slide-copy:not(.has-copy-text) .hero-slide-cta {
+  background: var(--green, #5b7354) !important;
+  border: 1px solid var(--green, #5b7354) !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  box-shadow: 0 4px 12px rgba(28, 42, 30, .16) !important;
+}
+
+.hero-slide:hover .hero-slide-cta,
+.hero-slide:focus-visible .hero-slide-cta {
+  background: var(--green-dark, #344333) !important;
+  border-color: var(--green-dark, #344333) !important;
+}
