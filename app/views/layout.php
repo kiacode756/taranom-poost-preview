@@ -1,4 +1,12 @@
-<?php $flash = pullFlash(); $user = currentUser(); $palette = storePalette(); ?>
+<?php
+$flash = pullFlash();
+$user = currentUser();
+$palette = storePalette();
+$accountIsAdmin = $user && (($user['role'] ?? '') === 'admin');
+$accountPath = !$user ? '/login' : ($accountIsAdmin ? '/admin' : '/account');
+$accountLabel = !$user ? 'ورود / ثبت‌نام' : ($accountIsAdmin ? 'پنل مدیریت' : 'حساب من');
+$accountIcon = $accountIsAdmin ? 'layout-dashboard' : 'user-round';
+?>
 <!doctype html>
 <html lang="fa" dir="rtl" data-store-palette="<?=e($palette)?>">
 <head>
@@ -19,7 +27,7 @@
     </a>
     <form class="search" method="get" action="<?=e(url('/shop'))?>"><input type="search" name="q" value="<?=e($_GET['q']??'')?>" placeholder="نام محصول، برند یا دسته‌بندی را جست‌وجو کنید..."><button type="submit" aria-label="جست‌وجو"><?=uiIcon('search')?></button></form>
     <div class="head-actions">
-      <a class="header-account-action" href="<?=e(url($user?'/account':'/login'))?>"><?=uiIcon('user-round')?> <span><?=$user?'حساب من':'ورود / ثبت‌نام'?></span></a>
+      <a class="header-account-action" href="<?=e(url($accountPath))?>"><?=uiIcon($accountIcon)?> <span><?=e($accountLabel)?></span></a>
       <a href="<?=e(url('/wishlist'))?>"><?=uiIcon('heart')?> <span>علاقه‌مندی</span></a>
       <a class="header-cart-action" href="<?=e(url('/cart'))?>"><?=uiIcon('shopping-bag')?> <span>سبد خرید</span><b><?=cartCount()?></b></a>
     </div>
@@ -99,7 +107,7 @@
       <?php if($footerAbout !== ''): ?><p class="footer-about-copy"><?=nl2br(e($footerAbout))?></p><?php endif; ?>
     </div>
     <div><h3>راهنمای خرید</h3><div class="footer-links"><a href="<?=e(url('/faq'))?>">پرسش‌های متداول</a><a href="<?=e(url('/terms'))?>">قوانین و شرایط</a><a href="<?=e(url('/privacy'))?>">حریم خصوصی</a><a href="<?=e(url('/tracking'))?>">پیگیری سفارش</a></div></div>
-    <div><h3>دسترسی سریع</h3><div class="footer-links"><a href="<?=e(url('/shop'))?>">فروشگاه</a><a href="<?=e(url('/about'))?>">درباره ما</a><a href="<?=e(url('/contact'))?>">تماس با ما</a><a href="<?=e(url('/account'))?>">حساب کاربری</a></div></div>
+    <div><h3>دسترسی سریع</h3><div class="footer-links"><a href="<?=e(url('/shop'))?>">فروشگاه</a><a href="<?=e(url('/about'))?>">درباره ما</a><a href="<?=e(url('/contact'))?>">تماس با ما</a><a href="<?=e(url($accountPath))?>"><?=e($accountLabel)?></a></div></div>
     <?php
       $footerPhone = trim((string)setting('store_phone', ''));
       $footerPhoneHref = contactPhoneHref($footerPhone);
@@ -152,6 +160,6 @@
   <button class="mobile-bottom-nav-item" type="button" data-mobile-category-open aria-controls="mobileCategoryDrawer" aria-expanded="false"><?=uiIcon('layout-dashboard')?><span>دسته‌بندی</span></button>
   <a class="mobile-bottom-nav-item" href="<?=e(url('/cart'))?>" data-mobile-nav-link="cart"><?=uiIcon('shopping-bag')?><span>سبد خرید</span><b class="mobile-bottom-nav-count"><?=cartCount()?></b></a>
   <button class="mobile-bottom-nav-item" type="button" data-mobile-search-open><?=uiIcon('search')?><span>جستجو</span></button>
-  <a class="mobile-bottom-nav-item" href="<?=e(url($user?'/account':'/login'))?>" data-mobile-nav-link="account"><?=uiIcon('user-round')?><span>حساب کاربری</span></a>
+  <a class="mobile-bottom-nav-item" href="<?=e(url($accountPath))?>" data-mobile-nav-link="account"><?=uiIcon($accountIcon)?><span><?=e($accountLabel)?></span></a>
 </nav>
 </body></html>
