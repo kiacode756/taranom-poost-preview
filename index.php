@@ -12,6 +12,11 @@ if ($path === '//') $path = '/';
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 
 try {
+    // Protect every admin route centrally; only the dedicated login endpoint is public.
+    $isAdminRoute = $path === '/admin' || str_starts_with($path, '/admin/');
+    $isAdminLoginRequest = $path === '/admin/login' && in_array($method, ['GET', 'POST'], true);
+    if ($isAdminRoute && !$isAdminLoginRequest) requireAdmin();
+
     if ($method==='GET' && ($path==='/' || $path==='')) StoreController::home();
     elseif ($method==='GET' && $path==='/shop') StoreController::shop();
     elseif ($method==='GET' && preg_match('~^/product/([\pL\pN\-_]+)$~u',$path,$m)) StoreController::product($m[1]);
