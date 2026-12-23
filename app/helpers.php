@@ -277,6 +277,10 @@ function requireLogin(): array {
 }
 function requireCustomer(): array {
     $user = requireLogin();
+    if (($user['role'] ?? '') === 'admin') {
+        // Keep admin sessions in the admin area instead of bouncing through customer login.
+        redirect('/admin');
+    }
     if (($user['role'] ?? '') !== 'customer' || empty($user['email'])) {
         flash('error', 'برای ادامه باید با حساب مشتری وارد شوید.');
         redirect('/login');
