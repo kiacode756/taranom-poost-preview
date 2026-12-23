@@ -289,9 +289,17 @@ function requireCustomer(): array {
 }
 function requireAdmin(): array {
     $user = currentUser();
-    if (!$user || $user['role'] !== 'admin') {
+    if (!$user) {
         flash('error', 'برای دسترسی به پنل مدیریت باید وارد شوید.');
         redirect('/admin/login');
+    }
+    if (($user['role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        render('error', [
+            'title' => 'دسترسی غیرمجاز',
+            'message' => 'حساب شما اجازه دسترسی به بخش مدیریت را ندارد.',
+        ]);
+        exit;
     }
     return $user;
 }
