@@ -5,8 +5,12 @@ final class AuthController {
     public static function loginPage(): void {
         $mode = (string)($_GET['mode'] ?? 'login');
         if (!in_array($mode, ['login', 'register', 'forgot', 'reset'], true)) $mode = 'login';
-        // A password-reset link must remain usable even when the browser has another active session.
-        if (currentUser() && $mode !== 'reset') redirect('/account');
+        // Keep password-reset links usable with an existing session, but route active
+        // sessions to the correct area so admin sessions never enter the customer login loop.
+        $activeUser = currentUser();
+        if ($activeUser && $mode !== 'reset') {
+            redirect(($activeUser['role'] ?? '') === 'admin' ? '/admin' : '/account');
+        }
         $resetToken = (string)($_GET['token'] ?? '');
         $resetTokenValid = false;
         if ($mode === 'reset' && preg_match('/^[a-f0-9]{64}$/', $resetToken)) {
