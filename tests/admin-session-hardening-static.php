@@ -53,7 +53,7 @@ $checks = [
         && str_contains($helpers, '$verifiedAdminId'),
     'admin login and logout events are recorded, including an explicit identity for the just-authenticated login' =>
         str_contains($helpers, '?int $verifiedAdminId = null')
-        && str_contains($auth, "logAdminAudit('auth.login.success', 'admin', (int)$user['id'], (int)$user['id'])")
+        && str_contains($auth, "logAdminAudit('auth.login.success', 'admin', (int)\$user['id'], (int)\$user['id'])")
         && str_contains($auth, "logAdminAudit('auth.logout', 'admin'"),
 ];
 
