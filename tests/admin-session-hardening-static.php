@@ -48,6 +48,9 @@ $checks = [
     'default configuration documents admin session timeouts' =>
         str_contains($config, "'admin_idle_timeout_seconds' => 1800")
         && str_contains($config, "'admin_absolute_timeout_seconds' => 28800"),
+    'verified admin identity takes precedence over a stale cached session actor' =>
+        str_contains($helpers, '$verifiedAdminId !== null')
+        && str_contains($helpers, '$verifiedAdminId'),
     'admin login and logout events are recorded, including an explicit identity for the just-authenticated login' =>
         str_contains($helpers, '?int $verifiedAdminId = null')
         && str_contains($auth, "logAdminAudit('auth.login.success', 'admin', (int)$user['id'], (int)$user['id'])")
