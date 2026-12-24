@@ -28,5 +28,8 @@ try {
     $pdo->exec('DELETE FROM auth_attempts WHERE created_at < DATE_SUB(NOW(), INTERVAL 30 DAY)');
     $pdo->exec('DELETE FROM password_reset_tokens WHERE expires_at < DATE_SUB(NOW(), INTERVAL 7 DAY) OR used_at < DATE_SUB(NOW(), INTERVAL 7 DAY)');
     $pdo->exec('DELETE FROM customer_remember_tokens WHERE expires_at <= NOW()');
+    foreach (glob(APP_ROOT . '/storage/logs/admin-audit-*.jsonl') ?: [] as $auditArchive) {
+        if (is_file($auditArchive) && (int)@filemtime($auditArchive) < time() - (90 * 86400)) @unlink($auditArchive);
+    }
 } catch (Throwable $e) { logApp('Transient security-record cleanup failed: '.$e->getMessage()); }
 echo "Expired orders: {$count}\n";

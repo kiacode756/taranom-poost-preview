@@ -16,6 +16,9 @@ function redirect(string $path): never {
 function csrfField(): string {
     return '<input type="hidden" name="_csrf" value="' . e($_SESSION['_csrf'] ?? '') . '">';
 }
+function rotateCsrfToken(): void {
+    $_SESSION['_csrf'] = bin2hex(random_bytes(32));
+}
 function verifyCsrf(): void {
     $token = (string)($_POST['_csrf'] ?? '');
     if (!hash_equals((string)($_SESSION['_csrf'] ?? ''), $token)) {
@@ -303,6 +306,105 @@ function requireAdmin(): array {
     }
     return $user;
 }
+/**
+ * Expire administrator sessions after 30 minutes of inactivity or 8 hours total.
+ * Existing sessions without timestamps receive a fresh, bounded window once after deployment.
+ */
+function enforceAdminSessionLifetime(): void {
+    $user = currentUser();
+    if (!$user || ($user['role'] ?? '') !== 'admin') {
+        unset($_SESSION['admin_authenticated_at'], $_SESSION['admin_last_activity_at']);
+        return;
+    }
+
+    $now = time();
+    $authenticatedAt = (int)($_SESSION['admin_authenticated_at'] ?? 0);
+    $lastActivityAt = (int)($_SESSION['admin_last_activity_at'] ?? 0);
+    if ($authenticatedAt < 1 || $lastActivityAt < 1 || $authenticatedAt > $now || $lastActivityAt > $now || $lastActivityAt < $authenticatedAt) {
+        $_SESSION['admin_authenticated_at'] = $now;
+        $_SESSION['admin_last_activity_at'] = $now;
+        return;
+    }
+
+    $idleTimeout = max(300, min(86400, (int)config('security.admin_idle_timeout_seconds', 1800)));
+    $absoluteTimeout = max($idleTimeout, min(604800, (int)config('security.admin_absolute_timeout_seconds', 28800)));
+    if (($now - $lastActivityAt) >= $idleTimeout || ($now - $authenticatedAt) >= $absoluteTimeout) {
+        logAdminAudit('auth.session.expired', 'admin', (int)$user['id']);
+        unset(
+            $_SESSION['user_id'],
+            $_SESSION['customer_email'],
+            $_SESSION['admin_authenticated_at'],
+            $_SESSION['admin_last_activity_at'],
+            $_SESSION['cart'],
+            $_SESSION['_customer_cart_user_id'],
+            $_SESSION['coupon']
+        );
+        session_regenerate_id(true);
+        rotateCsrfToken();
+        flash('info', 'به دلیل پایان اعتبار نشست مدیریت، لطفاً دوباره وارد شوید.');
+        redirect('/admin/login');
+    }
+
+    $_SESSION['admin_last_activity_at'] = $now;
+}
+
+/**
+ * Write privacy-conscious administrator activity records to the protected persistent log folder.
+ * Raw IP addresses, request bodies, passwords, customer details and payment data are never recorded.
+ */
+function logAdminAudit(string $action, string $resourceType = 'system', string|int|null $resourceId = null, ?int $verifiedAdminId = null): void {
+    try {
+        $actor = currentUser();
+        $adminId = $actor && ($actor['role'] ?? '') === 'admin'
+            ? (int)$actor['id']
+            : max(0, (int)($verifiedAdminId ?? 0));
+        if ($adminId < 1) return;
+
+        $secret = (string)config('security.app_key', '');
+        if (strlen($secret) < 32) throw new RuntimeException('Audit log secret is not configured.');
+
+        $ip = function_exists('requestClientIp') ? requestClientIp() : (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+        if (!filter_var($ip, FILTER_VALIDATE_IP)) $ip = 'unknown';
+
+        $path = parse_url((string)($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
+        $path = is_string($path) && $path !== '' ? $path : '/';
+        $path = preg_replace('/[\x00-\x1F\x7F]/', '', $path) ?? '/';
+
+        $cleanAction = preg_replace('/[^a-zA-Z0-9._-]/', '', $action) ?? '';
+        $cleanType = preg_replace('/[^a-zA-Z0-9._-]/', '', $resourceType) ?? '';
+        $cleanId = $resourceId === null ? null : substr(preg_replace('/[\x00-\x1F\x7F]/', '', (string)$resourceId) ?? '', 0, 100);
+        $entry = [
+            'timestamp' => gmdate('c'),
+            'admin_id' => $adminId,
+            'action' => substr($cleanAction, 0, 80),
+            'resource_type' => substr($cleanType, 0, 60),
+            'resource_id' => $cleanId,
+            'method' => substr(strtoupper((string)($_SERVER['REQUEST_METHOD'] ?? 'GET')), 0, 10),
+            'path' => substr($path, 0, 200),
+            'ip_hash' => hash_hmac('sha256', $ip, $secret),
+        ];
+
+        $directory = APP_ROOT . '/storage/logs';
+        if (!is_dir($directory) && !@mkdir($directory, 0750, true) && !is_dir($directory)) {
+            throw new RuntimeException('Audit log directory is unavailable.');
+        }
+        if (!is_writable($directory)) throw new RuntimeException('Audit log directory is not writable.');
+
+        $file = $directory . '/admin-audit.jsonl';
+        if (is_file($file) && (int)@filesize($file) >= 5 * 1024 * 1024) {
+            $archive = $directory . '/admin-audit-' . date('Ymd-His') . '-' . bin2hex(random_bytes(2)) . '.jsonl';
+            if (!@rename($file, $archive)) throw new RuntimeException('Audit log rotation failed.');
+        }
+
+        $json = json_encode($entry, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        if (!is_string($json) || @file_put_contents($file, $json . PHP_EOL, FILE_APPEND | LOCK_EX) === false) {
+            throw new RuntimeException('Audit log write failed.');
+        }
+    } catch (Throwable $e) {
+        logApp('Admin audit logging failed: ' . get_class($e));
+    }
+}
+
 function render(string $view, array $data = [], string $layout = 'layout'): void {
     extract($data, EXTR_SKIP);
     ob_start();

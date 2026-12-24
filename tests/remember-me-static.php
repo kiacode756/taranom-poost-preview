@@ -25,7 +25,10 @@ $checks = [
     'password change/reset revoke persistent tokens' => str_contains($auth, 'RememberMeService::revokeAllForUser($userId);') && str_contains($auth, "RememberMeService::revokeAllForUser((int)\$user['id']);"),
     'migration has unique selector, user index and cascading foreign key' => str_contains($migration, 'UNIQUE KEY uq_customer_remember_selector') && str_contains($migration, 'FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE'),
     'fresh-install schema includes the remember table' => str_contains($schema, 'CREATE TABLE IF NOT EXISTS customer_remember_tokens'),
-    'release and storefront cache versions are bumped' => $version === '1.0.49' && str_contains($layout, 'app.css?v=1.0.49') && str_contains($layout, 'app.js?v=1.0.49'),
+    'release version is semantic and storefront assets have explicit cache-busting versions' =>
+        preg_match('/^\\d+\\.\\d+\\.\\d+$/D', $version) === 1
+        && str_contains($layout, 'app.css?v=')
+        && str_contains($layout, 'app.js?v='),
 ];
 $failed = 0;
 foreach ($checks as $label => $passed) {

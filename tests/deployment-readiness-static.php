@@ -1,7 +1,9 @@
 <?php
 declare(strict_types=1);
 $root=dirname(__DIR__);
-$install=file_get_contents($root.'/install.php');
+$installPath=$root.'/install.php';
+$installExists=is_file($installPath);
+$install=$installExists?file_get_contents($installPath):'';
 $bootstrap=file_get_contents($root.'/app/bootstrap.php');
 $example=file_get_contents($root.'/config/config.example.php');
 $helpers=file_get_contents($root.'/app/helpers.php');
@@ -10,7 +12,8 @@ $logHtaccess=file_get_contents($root.'/storage/logs/.htaccess');
 $migration=file_get_contents($root.'/database/migrations/1.0.43-prelaunch.sql');
 $version=trim(file_get_contents($root.'/VERSION'));
 $checks=[
- 'release is 1.0.49'=>$version==='1.0.49',
+ 'release is 1.0.58'=>$version==='1.0.58',
+ 'installer file is present for fresh deployments'=>$installExists,
  'installer uses CSRF token'=>str_contains($install,'hash_equals($csrfToken') && str_contains($install,'name="_csrf"'),
  'installer requires HTTPS URL'=>str_contains($install,"scheme']??''))!=='https'"),
  'installer blocks HTTP before rendering credential form'=>strpos($install, 'if (!$httpsRequest)') < strpos($install, '<html lang="fa"'),

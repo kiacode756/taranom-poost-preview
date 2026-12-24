@@ -112,6 +112,7 @@ require_once APP_ROOT . '/app/controllers/LocalPaymentTestController.php';
 // Restore an opted-in customer login when the PHP session cookie has expired.
 RememberMeService::restore();
 CustomerCartService::restoreForCurrentCustomer();
+enforceAdminSessionLifetime();
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');

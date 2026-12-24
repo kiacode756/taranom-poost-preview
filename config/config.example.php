@@ -26,6 +26,8 @@ return [
     'security' => [
         'app_key' => 'REPLACE_WITH_RANDOM_64_CHAR_SECRET',
         'session_name' => 'taranom_session',
+        'admin_idle_timeout_seconds' => 1800, // 30 minutes of inactivity.
+        'admin_absolute_timeout_seconds' => 28800, // 8 hours maximum per admin login.
         'force_https' => true,
         'trust_proxy_https' => false, // Enable only behind an allow-listed reverse proxy.
         'trusted_proxy_ips' => [], // Exact REMOTE_ADDR values of trusted proxies; never use 0.0.0.0/0.

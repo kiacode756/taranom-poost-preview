@@ -15,7 +15,15 @@ try {
     // Protect every admin route centrally; only the dedicated login endpoint is public.
     $isAdminRoute = $path === '/admin' || str_starts_with($path, '/admin/');
     $isAdminLoginRequest = $path === '/admin/login' && in_array($method, ['GET', 'POST'], true);
-    if ($isAdminRoute && !$isAdminLoginRequest) requireAdmin();
+    if ($isAdminRoute) {
+        // Admin pages and the login form must never be served from a shared/browser cache.
+        header('Cache-Control: private, no-store, max-age=0, must-revalidate');
+        header('Pragma: no-cache');
+        if (!$isAdminLoginRequest) {
+            requireAdmin();
+            logAdminAudit('route.access', 'route', $path);
+        }
+    }
 
     if ($method==='GET' && ($path==='/' || $path==='')) StoreController::home();
     elseif ($method==='GET' && $path==='/shop') StoreController::shop();

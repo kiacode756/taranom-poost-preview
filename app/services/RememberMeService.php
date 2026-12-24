@@ -127,7 +127,8 @@ final class RememberMeService {
                 self::clearCookie();
                 return;
             }
-            unset($_SESSION['admin_user_id']);
+            rotateCsrfToken();
+            unset($_SESSION['admin_user_id'], $_SESSION['admin_authenticated_at'], $_SESSION['admin_last_activity_at']);
             $_SESSION['user_id'] = $userId;
             $_SESSION['customer_email'] = $email;
             self::writeCookie($parts['selector'] . '.' . $newValidator, time() + self::COOKIE_TTL);

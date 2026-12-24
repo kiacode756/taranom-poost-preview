@@ -59,7 +59,8 @@ final class AuthController {
             redirect('/login');
         }
         session_regenerate_id(true);
-        unset($_SESSION['admin_user_id']);
+        rotateCsrfToken();
+        unset($_SESSION['admin_user_id'], $_SESSION['admin_authenticated_at'], $_SESSION['admin_last_activity_at']);
         $_SESSION['user_id'] = $userId;
         $_SESSION['customer_email'] = $email;
         $cartPersistenceReady = CustomerCartService::restoreAfterLogin($userId);
@@ -327,8 +328,9 @@ final class AuthController {
             RememberMeService::revokeAllForUser($userId);
             RememberMeService::revokeCurrent();
             if ((int)($_SESSION['user_id'] ?? 0) === $userId) {
-                unset($_SESSION['user_id'], $_SESSION['customer_email']);
+                unset($_SESSION['user_id'], $_SESSION['customer_email'], $_SESSION['admin_authenticated_at'], $_SESSION['admin_last_activity_at']);
                 session_regenerate_id(true);
+                rotateCsrfToken();
             }
             flash('success', 'رمز عبور با موفقیت تغییر کرد. اکنون با رمز جدید وارد شوید.');
             redirect('/login?mode=login');
@@ -370,6 +372,7 @@ final class AuthController {
         RememberMeService::revokeAllForUser((int)$user['id']);
         RememberMeService::revokeCurrent();
         session_regenerate_id(true);
+        rotateCsrfToken();
         flash('success', 'رمز عبور حساب شما تغییر کرد.');
         redirect('/account');
     }
@@ -403,15 +406,24 @@ final class AuthController {
             redirect('/admin/login');
         }
         db()->prepare('DELETE FROM auth_attempts WHERE attempt_key = ?')->execute([$key]);
+        RememberMeService::revokeCurrent();
         session_regenerate_id(true);
+        rotateCsrfToken();
         unset($_SESSION['customer_email'], $_SESSION['cart'], $_SESSION['_customer_cart_user_id'], $_SESSION['cart_stock_validation_failed'], $_SESSION['coupon']);
+        $_SESSION['admin_authenticated_at'] = time();
+        $_SESSION['admin_last_activity_at'] = time();
         $_SESSION['user_id'] = (int)$user['id'];
+        logAdminAudit('auth.login.success', 'admin', (int)$user['id'], (int)$user['id']);
         flash('success', 'به پنل مدیریت خوش آمدید.');
         redirect('/admin');
     }
 
     public static function logout(): void {
         requirePost();
+        $activeUser = currentUser();
+        if ($activeUser && ($activeUser['role'] ?? '') === 'admin') {
+            logAdminAudit('auth.logout', 'admin', (int)$activeUser['id']);
+        }
         CustomerCartService::persistForCurrentUser();
         RememberMeService::revokeCurrent();
         $_SESSION = [];

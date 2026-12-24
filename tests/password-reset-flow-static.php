@@ -16,7 +16,10 @@ $checks = [
   'App Password is read from private config and whitespace is removed' => str_contains($auth, "config('mail.smtp_password', '')") && str_contains($smtp, "preg_replace('/\\s+/'"),
   'example config documents Gmail SMTP settings' => str_contains($configExample, "'smtp_host' => 'smtp.gmail.com'") && str_contains($configExample, "'smtp_port' => 587"),
   'login mode exposes a forgot-password link' => str_contains($view, 'رمز عبورم را فراموش کرده‌ام') || str_contains($view, 'رمز عبورم را فراموش کرده‌ام'),
-  'login page allows reset-token mode despite an active session' => strpos($controller, 'if (currentUser() && $mode !== \'reset\') redirect(\'/account\');') !== false,
+  'login page preserves reset-token access and redirects active sessions by role' =>
+    str_contains($controller, '$activeUser = currentUser();')
+    && str_contains($controller, "\$mode !== 'reset'")
+    && str_contains($controller, "redirect((\$activeUser['role'] ?? '') === 'admin' ? '/admin' : '/account');"),
   'forgot mode asks only for account email' => str_contains($view, 'forgot-email') && str_contains($view, "url('/auth/password/forgot')"),
   'reset mode requires a valid server-checked token before rendering form' => str_contains($view, 'resetTokenValid') && str_contains($view, 'reset-password'),
   'routes exist for reset request and completion' => str_contains($routes, "'/auth/password/forgot'") && str_contains($routes, "'/auth/password/reset'"),
