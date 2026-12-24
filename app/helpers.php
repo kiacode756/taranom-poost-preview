@@ -458,6 +458,43 @@ function setSetting(string $key, string $value): void {
     $stmt->execute([$key, $value]);
 }
 
+/** Read only server-generated brand banner paths; never trust a URL or arbitrary path from settings. */
+function brandBannerImageMap(): array {
+    $stored = json_decode((string)setting('brand_banner_images', '{}'), true);
+    if (!is_array($stored)) return [];
+
+    $images = [];
+    foreach ($stored as $brandId => $path) {
+        $id = (int)$brandId;
+        if ($id < 1 || !is_string($path)) continue;
+        if (!preg_match('~^/uploads/brands/[a-f0-9]{36}\\.(?:jpg|png|webp)$~D', $path)) continue;
+        $images[$id] = $path;
+    }
+    return $images;
+}
+
+/** Persist the brand banner map after applying the same strict path allow-list used when reading it. */
+function storeBrandBannerImageMap(array $images): void {
+    $safe = [];
+    foreach ($images as $brandId => $path) {
+        $id = (int)$brandId;
+        if ($id < 1 || !is_string($path)) continue;
+        if (!preg_match('~^/uploads/brands/[a-f0-9]{36}\\.(?:jpg|png|webp)$~D', $path)) continue;
+        $safe[$id] = $path;
+    }
+    ksort($safe, SORT_NUMERIC);
+    setSetting('brand_banner_images', json_encode($safe, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+}
+
+/** Delete only files created by the brand-banner uploader, and only from the resolved brands folder. */
+function removeBrandBannerImageFile(?string $path): void {
+    if (!is_string($path) || !preg_match('~^/uploads/brands/[a-f0-9]{36}\\.(?:jpg|png|webp)$~D', $path)) return;
+    $directory = realpath(APP_ROOT . '/uploads/brands');
+    $file = realpath(APP_ROOT . $path);
+    if ($directory === false || $file === false || !str_starts_with($file, $directory . DIRECTORY_SEPARATOR) || !is_file($file)) return;
+    @unlink($file);
+}
+
 /** Return the selected storefront palette, falling back safely to the default green theme. */
 function storePalette(): string {
     $palette = (string)setting('store_palette', 'green');

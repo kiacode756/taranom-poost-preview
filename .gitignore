@@ -14,6 +14,10 @@
 # New uploads can be committed explicitly when the preview content changes.
 /uploads/products/*
 !/uploads/products/.gitkeep
+
+# Brand banner images are runtime uploads and must not be committed.
+/uploads/brands/*
+!/uploads/brands/.gitkeep
 !/uploads/products/*.jpg
 !/uploads/products/*.jpeg
 !/uploads/products/*.png

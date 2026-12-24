@@ -68,6 +68,7 @@ try {
     elseif ($method==='POST' && $path==='/admin/categories/save') AdminController::saveCategory();
     elseif ($method==='POST' && $path==='/admin/categories/delete') AdminController::deleteCategory();
     elseif ($method==='POST' && $path==='/admin/brands/save') AdminController::saveBrand();
+    elseif ($method==='POST' && $path==='/admin/brands/banner/save') AdminController::saveBrandBanner();
     elseif ($method==='POST' && $path==='/admin/brands/delete') AdminController::deleteBrand();
     elseif ($method==='GET' && $path==='/admin/orders') AdminController::orders();
     elseif ($method==='GET' && $path==='/admin/orders/view') AdminController::orderView();

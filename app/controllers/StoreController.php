@@ -37,6 +37,12 @@ final class StoreController {
             GROUP BY b.id,b.name,b.slug
             HAVING COUNT(DISTINCT p.id)>0
             ORDER BY b.name ASC")->fetchAll();
+        $brandBannerImages = brandBannerImageMap();
+        foreach ($brands as &$brandRow) {
+            $brandRow['banner_image_path'] = $brandBannerImages[(int)$brandRow['id']] ?? '';
+        }
+        unset($brandRow);
+
         $deals = $pdo->query("SELECT p.*, c.name AS category_name, b.name AS brand_name, UNIX_TIMESTAMP(p.sale_expires_at) AS sale_expires_at_ts
             FROM products p
             LEFT JOIN categories c ON c.id=p.category_id

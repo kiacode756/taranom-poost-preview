@@ -185,6 +185,8 @@ final class AdminController {
         $categories=flattenCategoryTree(buildCategoryTree($rows));
         foreach($categories as &$categoryRow){$aggregate=0;foreach(categoryDescendantIds($rows,(int)$categoryRow['id']) as $descendantId)$aggregate+=$countsByCategory[$descendantId]??0;$categoryRow['product_count']=$aggregate;} unset($categoryRow);
         $brands=db()->query('SELECT b.*,(SELECT COUNT(*) FROM products p WHERE p.brand_id=b.id) AS product_count FROM brands b ORDER BY name')->fetchAll();
+        $brandBannerImages=brandBannerImageMap();
+        foreach($brands as &$brandRow){$brandRow['banner_image_path']=$brandBannerImages[(int)$brandRow['id']]??'';} unset($brandRow);
         render('admin/categories',['title'=>'دسته‌بندی‌ها و برندها','categories'=>$categories,'brands'=>$brands],'admin/layout');
     }
 
@@ -214,6 +216,51 @@ final class AdminController {
         redirect('/admin/categories');
     }
 
+    public static function saveBrandBanner(): void {
+        requirePost();
+        requireAdmin();
+
+        $brandId = max(0, (int)($_POST['brand_id'] ?? 0));
+        $brandCheck = db()->prepare('SELECT id FROM brands WHERE id=? LIMIT 1');
+        $brandCheck->execute([$brandId]);
+        if (!$brandCheck->fetchColumn()) {
+            flash('error', 'برند انتخاب‌شده پیدا نشد.');
+            redirect('/admin/categories');
+        }
+
+        $images = brandBannerImageMap();
+        $oldPath = $images[$brandId] ?? null;
+        $newPath = null;
+        $removeRequested = (string)($_POST['remove_banner_image'] ?? '') === '1';
+
+        try {
+            $newPath = safeUpload($_FILES['banner_image'] ?? [], 'brands');
+            if ($newPath !== null) {
+                $images[$brandId] = $newPath;
+            } elseif ($removeRequested) {
+                unset($images[$brandId]);
+            } else {
+                flash('info', 'برای ذخیره، یک تصویر انتخاب کنید یا گزینه حذف بنر فعلی را فعال کنید.');
+                redirect('/admin/categories');
+            }
+
+            storeBrandBannerImageMap($images);
+            $currentPath = $images[$brandId] ?? null;
+            if ($oldPath !== null && $oldPath !== $currentPath) {
+                removeBrandBannerImageFile($oldPath);
+            }
+
+            logAdminAudit('brand.banner.updated', 'brand', $brandId);
+            flash('success', $newPath !== null ? 'تصویر بنر برند ذخیره شد.' : 'بنر برند حذف شد.');
+        } catch (Throwable $e) {
+            if ($newPath !== null) removeBrandBannerImageFile($newPath);
+            logApp('Brand banner update failed for brand ' . $brandId . ': ' . get_class($e));
+            flash('error', 'ذخیره تصویر برند انجام نشد. فرمت و حجم فایل را بررسی کنید.');
+        }
+
+        redirect('/admin/categories');
+    }
+
     private static function normalizeBrandName(string $name): string {
         $name=str_replace(['ي','ك'],['ی','ک'],trim($name));
         $name=preg_replace('/[\p{Z}\s]+/u',' ',$name) ?? trim($name);
@@ -236,7 +283,30 @@ final class AdminController {
         return (int)$pdo->lastInsertId();
     }
     public static function deleteCategory(): void { requirePost();requireAdmin();db()->prepare('DELETE FROM categories WHERE id=?')->execute([(int)($_POST['id']??0)]);flash('success','دسته‌بندی حذف شد.');redirect('/admin/categories'); }
-    public static function deleteBrand(): void { requirePost();requireAdmin();db()->prepare('DELETE FROM brands WHERE id=?')->execute([(int)($_POST['id']??0)]);flash('success','برند حذف شد.');redirect('/admin/categories'); }
+    public static function deleteBrand(): void {
+        requirePost();
+        requireAdmin();
+        $id = max(0, (int)($_POST['id'] ?? 0));
+        $images = brandBannerImageMap();
+        $oldPath = $images[$id] ?? null;
+        unset($images[$id]);
+
+        $pdo = db();
+        try {
+            $pdo->beginTransaction();
+            storeBrandBannerImageMap($images);
+            $pdo->prepare('DELETE FROM brands WHERE id=?')->execute([$id]);
+            $pdo->commit();
+            if ($oldPath !== null) removeBrandBannerImageFile($oldPath);
+            logAdminAudit('brand.deleted', 'brand', $id);
+            flash('success', 'برند حذف شد.');
+        } catch (Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            logApp('Brand deletion failed for brand ' . $id . ': ' . get_class($e));
+            flash('error', 'حذف برند انجام نشد. دوباره تلاش کنید.');
+        }
+        redirect('/admin/categories');
+    }
 
     public static function orders(): void {
         requireAdmin(); $status=trim((string)($_GET['status']??'')); $sql='SELECT * FROM orders'; $params=[];

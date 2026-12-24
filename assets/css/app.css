@@ -4430,3 +4430,165 @@ body.category-menu-open:before{
     background: rgba(255, 255, 255, .52) !important;
   }
 }
+
+
+/* v1.0.72 — optional responsive brand banners with unchanged fallback cards. */
+.brand-showcase .brand-card.has-brand-banner {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  min-height:0;
+  padding:0;
+  gap:0;
+  direction:rtl;
+  background:linear-gradient(180deg,#fff 0%,#f7f8f3 100%);
+}
+.brand-card-banner-wrap {
+  display:block;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+  line-height:0;
+  background:#f7f8f3;
+  border-bottom:1px solid rgba(91,115,84,.14);
+}
+.brand-card-banner {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:340px;
+  margin:0;
+  object-fit:contain;
+  object-position:center;
+  background:#f7f8f3;
+}
+.brand-card-content-banner {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 20px;
+  width:100%;
+  min-width:0;
+  padding:15px 22px;
+  box-sizing:border-box;
+  background:linear-gradient(180deg,#fff 0%,#f5f7f1 100%);
+}
+.brand-card-content-banner .brand-card-copy {
+  display:flex;
+  flex:1 1 auto;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+  gap:3px;
+}
+.brand-card-content-banner .brand-card-cta {
+  flex:0 0 auto;
+  margin:0;
+}
+@media(max-width:760px) {
+  .brand-card-banner { max-height:220px; }
+  .brand-card-content-banner {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:7px;
+    padding:11px 13px;
+  }
+  .brand-card-content-banner .brand-card-cta {
+    min-height:32px;
+    margin:0;
+    padding:5px 10px;
+    font-size:10px;
+  }
+}
+@media(max-width:380px) {
+  .brand-card-banner { max-height:185px; }
+  .brand-card-content-banner { padding:9px 10px; }
+}
+
+/* Admin brand banner manager */
+.brand-admin-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.brand-admin-item {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fff;
+}
+.brand-admin-item-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:9px;
+  min-width:0;
+}
+.brand-admin-item-head>div {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  gap:2px;
+}
+.brand-admin-item-head strong {
+  color:var(--green-dark);
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.brand-admin-item-head small { font-size:11px; }
+.brand-admin-banner-preview,
+.brand-admin-banner-placeholder {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  aspect-ratio:16/5;
+  min-height:0;
+  max-height:150px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#f7f8f3;
+}
+.brand-admin-banner-preview { object-fit:contain; }
+.brand-admin-banner-placeholder {
+  flex-direction:column;
+  gap:5px;
+  color:var(--muted);
+  font-size:11px;
+}
+.brand-admin-banner-placeholder .ui-icon { width:26px;height:26px; }
+.brand-admin-banner-form .field { margin:0; }
+.brand-admin-banner-form input[type="file"] {
+  display:block;
+  width:100%;
+  min-width:0;
+  font-size:11px;
+}
+.brand-admin-remove-banner {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-top:9px;
+  color:var(--muted);
+  font-size:11px;
+}
+.brand-admin-remove-banner input { accent-color:var(--green); }
+.brand-admin-item-actions {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+}
+.brand-admin-item-actions .btn { flex:0 0 auto; }
+@media(max-width:650px) {
+  .brand-admin-list { grid-template-columns:minmax(0,1fr); }
+  .brand-admin-item { padding:10px; }
+  .brand-admin-item-actions { flex-wrap:wrap; }
+}

@@ -47,3 +47,6 @@ jobs:
 
       - name: Run mobile banner visual checks
         run: php tests/hero-banner-visual.php
+
+      - name: Run brand banner management checks
+        run: php tests/brand-banner-management-static.php
