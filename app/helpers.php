@@ -355,9 +355,9 @@ function enforceAdminSessionLifetime(): void {
 function logAdminAudit(string $action, string $resourceType = 'system', string|int|null $resourceId = null, ?int $verifiedAdminId = null): void {
     try {
         $actor = currentUser();
-        $adminId = $actor && ($actor['role'] ?? '') === 'admin'
-            ? (int)$actor['id']
-            : max(0, (int)($verifiedAdminId ?? 0));
+        $adminId = $verifiedAdminId !== null
+            ? max(0, $verifiedAdminId)
+            : (($actor && ($actor['role'] ?? '') === 'admin') ? (int)$actor['id'] : 0);
         if ($adminId < 1) return;
 
         $secret = (string)config('security.app_key', '');
