@@ -1,0 +1,43 @@
+name: PHP security regression checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  php-security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Lint PHP files
+        run: |
+          find . -name '*.php' -not -path './storage/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Run admin authorization and navigation checks
+        run: php tests/admin-route-security-static.php
+
+      - name: Run admin session, CSRF, and audit checks
+        run: php tests/admin-session-hardening-static.php
+
+      - name: Run request rate-limit checks
+        run: php tests/request-rate-limit-static.php
+
+      - name: Run password-reset checks
+        run: php tests/password-reset-flow-static.php
+
+      - name: Run Remember Me checks
+        run: php tests/remember-me-static.php
