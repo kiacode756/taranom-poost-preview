@@ -18,7 +18,7 @@ $checks = [
     'mobile arrows use a pale translucent style by default' => str_contains($css, 'v1.0.71 — mobile hero readability and lighter carousel arrows') && str_contains($css, 'opacity: .48 !important;') && str_contains($css, 'background: rgba(255, 255, 255, .56) !important;'),
     'mobile arrows gain contrast only on hover, focus, or press' => str_contains($css, '.hero-slider-arrow:focus-visible') && str_contains($css, 'opacity: .96 !important;') && str_contains($css, 'background: rgba(255, 255, 255, .90) !important;'),
     'mobile hero card and CTA copy area receive a refined frame' => str_contains($css, 'box-shadow: 0 7px 20px rgba(43, 57, 39, .07) !important;') && str_contains($css, 'linear-gradient(180deg, #fbfcf8 0%, #f0f3eb 100%) !important;'),
-    'storefront stylesheet cache key is bumped without changing JavaScript assets' => str_contains($layout, 'app.css?v=1.0.71-mobile-hero-controls') && str_contains($layout, 'app.js?v=1.0.56-mobile-banner-template'),
+    'storefront stylesheet cache key is bumped without changing JavaScript assets' => str_contains($layout, 'app.css?v=1.0.72-brand-banners') && str_contains($layout, 'app.js?v=1.0.56-mobile-banner-template'),
 ];
 $failed = 0;
 foreach ($checks as $name => $passed) {
