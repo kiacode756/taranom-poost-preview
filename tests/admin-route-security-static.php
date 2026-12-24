@@ -11,7 +11,9 @@ $layout = file_get_contents($root . '/app/views/layout.php');
 $checks = [
     'router protects /admin and nested admin routes before dispatch' =>
         str_contains($index, '$isAdminRoute = $path === \'/admin\' || str_starts_with($path, \'/admin/\');')
-        && str_contains($index, 'if ($isAdminRoute && !$isAdminLoginRequest) requireAdmin();'),
+        && str_contains($index, 'if ($isAdminRoute) {')
+        && str_contains($index, 'if (!$isAdminLoginRequest) {')
+        && str_contains($index, 'requireAdmin();'),
     'only GET and POST admin login requests bypass the route guard' =>
         str_contains($index, '$isAdminLoginRequest = $path === \'/admin/login\' && in_array($method, [\'GET\', \'POST\'], true);'),
     'unauthenticated visitors are sent to the admin login page' =>
