@@ -4378,3 +4378,55 @@ body.category-menu-open:before{
     max-height: 31px !important;
   }
 }
+
+
+/* v1.0.71 — mobile hero readability and lighter carousel arrows. */
+@media (max-width: 767px) {
+  .hero-slider {
+    border: 1px solid rgba(91, 115, 84, .12) !important;
+    background: #f7f8f3 !important;
+    box-shadow: 0 7px 20px rgba(43, 57, 39, .07) !important;
+  }
+
+  .hero-slide-copy,
+  .hero-slide-copy.has-copy-text,
+  .hero-slide-copy:not(.has-copy-text) {
+    padding: 12px 15px 15px !important;
+    border-top-color: rgba(91, 115, 84, .16) !important;
+    background: linear-gradient(180deg, #fbfcf8 0%, #f0f3eb 100%) !important;
+  }
+
+  /* Pale glass controls remain visible, but no longer compete with text in the artwork. */
+  .hero-slider-arrow {
+    opacity: .48 !important;
+    border-color: rgba(52, 67, 51, .20) !important;
+    background: rgba(255, 255, 255, .56) !important;
+    color: rgba(52, 67, 51, .82) !important;
+    box-shadow: 0 1px 5px rgba(20, 30, 20, .09) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+    backdrop-filter: blur(4px) !important;
+    transition: opacity .18s ease, background .18s ease, border-color .18s ease, color .18s ease !important;
+  }
+
+  .hero-slider-arrow .ui-icon {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  .hero-slider-arrow:hover,
+  .hero-slider-arrow:focus-visible,
+  .hero-slider-arrow:active {
+    opacity: .96 !important;
+    border-color: rgba(52, 67, 51, .34) !important;
+    background: rgba(255, 255, 255, .90) !important;
+    color: var(--green-dark) !important;
+    box-shadow: 0 2px 8px rgba(20, 30, 20, .13) !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-slider-arrow {
+    opacity: .44 !important;
+    background: rgba(255, 255, 255, .52) !important;
+  }
+}

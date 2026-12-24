@@ -41,3 +41,9 @@ jobs:
 
       - name: Run Remember Me checks
         run: php tests/remember-me-static.php
+
+      - name: Run mobile banner control checks
+        run: php tests/hero-banner-controls-subtle.php
+
+      - name: Run mobile banner visual checks
+        run: php tests/hero-banner-visual.php
