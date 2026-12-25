@@ -60,12 +60,15 @@ $checks = [
         str_contains($css, '.brand-admin-banner-preview')
         && str_contains($css, 'aspect-ratio:16/5')
         && str_contains($css, 'object-fit:contain'),
-    'desktop brand banner has a balanced maximum width while mobile sizing remains unchanged' =>
-        str_contains($css, '@media (min-width: 761px)')
-        && str_contains($css, 'width: min(100%, 980px);')
-        && str_contains($css, 'margin-inline: auto;')
+    'desktop brand cards use a balanced two-column layout with a capped banner height' =>
+        str_contains($css, '@media (min-width: 1024px)')
+        && str_contains($css, 'grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);')
+        && str_contains($css, 'max-height: 220px;')
         && str_contains($css, '.brand-card-banner { max-height:220px; }')
         && str_contains($css, '.brand-card-banner { max-height:185px; }'),
+    'tablet brand banners stay centered and compact' =>
+        str_contains($css, '@media (min-width: 761px) and (max-width: 1023px)')
+        && str_contains($css, 'width: min(100%, 700px);'),
     'public and admin stylesheets receive cache-busting versions' =>
         str_contains($publicLayout, 'app.css?v=1.0.73-desktop-brand-banner')
         && str_contains($adminLayout, 'app.css?v=1.0.73-desktop-brand-banner-admin'),

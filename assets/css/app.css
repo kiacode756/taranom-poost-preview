@@ -4594,21 +4594,74 @@ body.category-menu-open:before{
 }
 
 
-/* v1.0.74 — balanced desktop brand banner sizing without changing mobile. */
-@media (min-width: 761px) {
+/* v1.0.75 — balanced desktop brand cards: banner beside copy, stacked on mobile. */
+
+/* Mid-size tablets: keep the stacked banner compact and centered. */
+@media (min-width: 761px) and (max-width: 1023px) {
   .brand-card-banner-wrap {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 0;
+    padding: 8px 0;
   }
 
   .brand-card-banner {
     display: block;
-    width: min(100%, 980px);
+    width: min(100%, 700px);
     height: auto;
-    max-height: none;
+    max-height: 220px;
     margin-inline: auto;
     object-fit: contain;
+  }
+}
+
+/* Desktop: use a balanced two-column card so a wide banner does not make the card too tall. */
+@media (min-width: 1024px) {
+  .brand-showcase .brand-card.has-brand-banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+    align-items: stretch;
+    min-height: 250px;
+    direction: ltr;
+  }
+
+  .brand-card-banner-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 12px;
+    border-right: 1px solid rgba(91, 115, 84, .14);
+    border-bottom: 0;
+  }
+
+  .brand-card-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 220px;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  .brand-card-content-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 9px;
+    padding: 22px clamp(18px, 2.4vw, 32px);
+    direction: rtl;
+    text-align: right;
+  }
+
+  .brand-card-content-banner .brand-card-copy {
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .brand-card-content-banner .brand-card-cta {
+    align-self: flex-start;
+    margin-top: 5px;
   }
 }
