@@ -70,8 +70,8 @@ $checks = [
         str_contains($css, '@media (min-width: 761px) and (max-width: 1023px)')
         && str_contains($css, 'width: min(100%, 700px);'),
     'public and admin stylesheets receive cache-busting versions' =>
-        str_contains($publicLayout, 'app.css?v=1.0.73-desktop-brand-banner')
-        && str_contains($adminLayout, 'app.css?v=1.0.73-desktop-brand-banner-admin'),
+        str_contains($publicLayout, 'app.css?v=1.0.75-balanced-desktop-brand-layout')
+        && str_contains($adminLayout, 'app.css?v=1.0.75-balanced-desktop-brand-layout-admin'),
 ];
 
 $failed = 0;
