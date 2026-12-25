@@ -4594,12 +4594,21 @@ body.category-menu-open:before{
 }
 
 
-/* v1.0.73 — let wide desktop brand banners use their full natural 16:5 height. */
+/* v1.0.74 — balanced desktop brand banner sizing without changing mobile. */
 @media (min-width: 761px) {
+  .brand-card-banner-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 0;
+  }
+
   .brand-card-banner {
-    width: 100%;
+    display: block;
+    width: min(100%, 980px);
     height: auto;
     max-height: none;
+    margin-inline: auto;
     object-fit: contain;
   }
 }
