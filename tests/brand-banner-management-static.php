@@ -60,6 +60,11 @@ $checks = [
         str_contains($css, '.brand-admin-banner-preview')
         && str_contains($css, 'aspect-ratio:16/5')
         && str_contains($css, 'object-fit:contain'),
+    'desktop brand banner is no longer capped at 340px while mobile sizing remains unchanged' =>
+        str_contains($css, '@media (min-width: 761px)')
+        && str_contains($css, 'max-height: none;')
+        && str_contains($css, '.brand-card-banner { max-height:220px; }')
+        && str_contains($css, '.brand-card-banner { max-height:185px; }'),
     'public and admin stylesheets receive cache-busting versions' =>
         str_contains($publicLayout, 'app.css?v=1.0.72-brand-banners')
         && str_contains($adminLayout, 'app.css?v=1.0.72-brand-banners-admin'),

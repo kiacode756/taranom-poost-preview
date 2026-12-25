@@ -14,7 +14,7 @@ $accountIcon = $accountIsAdmin ? 'layout-dashboard' : 'user-round';
 <title><?=e($title ?? 'ترنم پوست')?> | ترنم پوست</title>
 <meta name="description" content="فروشگاه محصولات مراقبت از پوست و زیبایی ترنم پوست">
 <link rel="icon" href="<?=e(url('/assets/img/logo.svg'))?>" type="image/svg+xml">
-<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.72-brand-banners'))?>">
+<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.73-desktop-brand-banner'))?>">
 <script defer src="<?=e(url('/assets/js/app.js?v=1.0.56-mobile-banner-template'))?>"></script>
 </head>
 <body>

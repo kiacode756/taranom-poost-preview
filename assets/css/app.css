@@ -4592,3 +4592,14 @@ body.category-menu-open:before{
   .brand-admin-item { padding:10px; }
   .brand-admin-item-actions { flex-wrap:wrap; }
 }
+
+
+/* v1.0.73 — let wide desktop brand banners use their full natural 16:5 height. */
+@media (min-width: 761px) {
+  .brand-card-banner {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+}
