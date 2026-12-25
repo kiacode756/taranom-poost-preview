@@ -41,7 +41,7 @@ $adminNav = [
 })();
 </script>
 <title><?=e($title ?? 'مدیریت')?> | ترنم پوست</title>
-<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.75-balanced-desktop-brand-layout-admin'))?>">
+<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.76-fixed-banner-frame-admin'))?>">
 <script defer src="<?=e(url('/assets/js/app.js?v=1.0.33'))?>"></script>
 </head>
 <body class="admin-layout-body">
