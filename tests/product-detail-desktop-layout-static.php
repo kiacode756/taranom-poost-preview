@@ -26,6 +26,17 @@ $checks = [
         str_contains($view, '<div class="product-layout">')
         && str_contains($view, 'class="gallery-main"')
         && str_contains($view, 'class="product-info"'),
+    'desktop gallery thumbnails render as fixed-size responsive tiles' =>
+        str_contains($css, 'v1.0.79 — restore desktop product gallery thumbnail sizing')
+        && str_contains($css, 'flex: 0 0 76px;')
+        && str_contains($css, 'width: 76px;')
+        && str_contains($css, 'height: 76px;')
+        && str_contains($css, '.product-gallery-thumb img')
+        && str_contains($css, 'object-fit: cover;'),
+    'desktop thumbnail rail wraps within the gallery column instead of expanding it' =>
+        str_contains($css, 'flex-wrap: wrap;')
+        && str_contains($css, 'max-width: 100%;')
+        && str_contains($css, 'overflow: visible;'),
     'mobile product detail layout remains single-column' =>
         str_contains($css, '.product-layout {')
         && str_contains($css, 'flex-direction: column;')
