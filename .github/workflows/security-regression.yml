@@ -50,3 +50,6 @@ jobs:
 
       - name: Run brand banner management checks
         run: php tests/brand-banner-management-static.php
+
+      - name: Run desktop product detail layout checks
+        run: php tests/product-detail-desktop-layout-static.php

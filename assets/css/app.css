@@ -4657,3 +4657,58 @@ body.category-menu-open:before{
     margin: 0;
   }
 }
+
+
+/* v1.0.78 — constrain desktop product detail columns and image sizing. */
+@media (min-width: 651px) {
+  .product-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .product-layout > div {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .gallery-main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .gallery-main img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .product-info {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .product-info h1,
+  .product-info .product-meta,
+  .product-info .detail-box {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .product-gallery-thumbnails {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
