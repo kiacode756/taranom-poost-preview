@@ -60,13 +60,13 @@ $checks = [
         str_contains($css, '.brand-admin-banner-preview')
         && str_contains($css, 'aspect-ratio:16/5')
         && str_contains($css, 'object-fit:contain'),
-    'desktop keeps the stacked banner card with a centered fixed 16:5 image frame' =>
-        str_contains($css, '@media (min-width: 761px)')
-        && str_contains($css, 'width: min(100%, 960px);')
-        && str_contains($css, 'max-height: 300px;')
+    'desktop keeps the stacked card and stretches the 16:5 image frame across the full card' =>
+        str_contains($css, 'v1.0.77 — full-width desktop banner frame')
+        && str_contains($css, 'width: 100%;' . "\n    max-width: none;")
         && str_contains($css, 'aspect-ratio: 16 / 5;')
         && str_contains($css, 'object-fit: cover;')
-        && str_contains($css, 'flex-direction: column;'),
+        && str_contains($css, 'flex-direction: column;')
+        && !str_contains($css, 'width: min(100%, 960px);'),
     'mobile banner sizing remains unchanged' =>
         str_contains($css, '.brand-card-banner { max-height:220px; }')
         && str_contains($css, '.brand-card-banner { max-height:185px; }'),

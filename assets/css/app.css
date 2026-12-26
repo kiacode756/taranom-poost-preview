@@ -4594,7 +4594,7 @@ body.category-menu-open:before{
 }
 
 
-/* v1.0.76 — restore the stacked desktop banner card and fit the image to a fixed 16:5 frame. */
+/* v1.0.77 — full-width desktop banner frame; keep the original stacked card design. */
 @media (min-width: 761px) {
   .brand-showcase .brand-card.has-brand-banner {
     display: flex;
@@ -4610,10 +4610,10 @@ body.category-menu-open:before{
 
   .brand-card-banner-wrap {
     display: block;
-    width: min(100%, 960px);
-    max-height: 300px;
+    width: 100%;
+    max-width: none;
     aspect-ratio: 16 / 5;
-    margin-inline: auto;
+    margin: 0;
     padding: 0;
     overflow: hidden;
     border-bottom: 1px solid rgba(91, 115, 84, .14);
