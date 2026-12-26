@@ -17,7 +17,7 @@ $checks = [
     'mobile CTA and text panel remain responsive' => str_contains($css, '@media(max-width:760px)') && str_contains($css, '.hero-slide-copy.has-copy-text') && str_contains($css, '.hero-slide-cta{min-height:35px'),
     'admin banner preview remains wide 16:5' => str_contains($css, '.slide-preview-frame{aspect-ratio:16/5'),
     'admin guidance keeps the 16:5 recommendation' => str_contains($admin, 'نسبت پیشنهادی ۱۶:۵'),
-    'public CSS cache is bumped while JavaScript and admin assets remain unchanged' => str_contains($publicLayout, 'app.css?v=1.0.77-full-width-brand-banner') && str_contains($publicLayout, 'app.js?v=1.0.56-mobile-banner-template') && str_contains($adminLayout, 'app.css?v=1.0.77-full-width-brand-banner-admin') && str_contains($adminLayout, 'app.js?v=1.0.33'),
+    'public CSS cache is bumped while JavaScript and admin assets remain unchanged' => str_contains($publicLayout, 'app.css?v=1.0.78-desktop-product-layout') && str_contains($publicLayout, 'app.js?v=1.0.56-mobile-banner-template') && str_contains($adminLayout, 'app.css?v=1.0.78-desktop-product-layout-admin') && str_contains($adminLayout, 'app.js?v=1.0.33'),
     'mobile arrow controls are faded and brighten on interaction' => str_contains($css, 'opacity: .48 !important;') && str_contains($css, 'opacity: .96 !important;') && str_contains($css, 'rgba(255, 255, 255, .56)'),
 ];
 $failed=0;
