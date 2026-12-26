@@ -71,8 +71,8 @@ $checks = [
         str_contains($css, '.brand-card-banner { max-height:220px; }')
         && str_contains($css, '.brand-card-banner { max-height:185px; }'),
     'public and admin stylesheets receive cache-busting versions' =>
-        str_contains($publicLayout, 'app.css?v=1.0.76-fixed-banner-frame')
-        && str_contains($adminLayout, 'app.css?v=1.0.76-fixed-banner-frame-admin'),
+        str_contains($publicLayout, 'app.css?v=1.0.77-full-width-brand-banner')
+        && str_contains($adminLayout, 'app.css?v=1.0.77-full-width-brand-banner-admin'),
 ];
 
 $failed = 0;
