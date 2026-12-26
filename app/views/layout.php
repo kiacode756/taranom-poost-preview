@@ -14,8 +14,8 @@ $accountIcon = $accountIsAdmin ? 'layout-dashboard' : 'user-round';
 <title><?=e($title ?? 'ترنم پوست')?> | ترنم پوست</title>
 <meta name="description" content="فروشگاه محصولات مراقبت از پوست و زیبایی ترنم پوست">
 <link rel="icon" href="<?=e(url('/assets/img/logo.svg'))?>" type="image/svg+xml">
-<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.79-desktop-product-gallery'))?>">
-<script defer src="<?=e(url('/assets/js/app.js?v=1.0.56-mobile-banner-template'))?>"></script>
+<link rel="stylesheet" href="<?=e(url('/assets/css/app.css?v=1.0.80-mobile-nav-four-items'))?>">
+<script defer src="<?=e(url('/assets/js/app.js?v=1.0.57-remove-mobile-search-shortcut'))?>"></script>
 </head>
 <body>
 <div class="announcement">زیبایی و مراقبت آگاهانه؛ سفارش‌های شما با بسته‌بندی مناسب ارسال می‌شوند.</div>
@@ -159,7 +159,6 @@ $accountIcon = $accountIsAdmin ? 'layout-dashboard' : 'user-round';
   <a class="mobile-bottom-nav-item" href="<?=e(url('/'))?>" data-mobile-nav-link="home"><?=uiIcon('home')?><span>خانه</span></a>
   <button class="mobile-bottom-nav-item" type="button" data-mobile-category-open aria-controls="mobileCategoryDrawer" aria-expanded="false"><?=uiIcon('layout-dashboard')?><span>دسته‌بندی</span></button>
   <a class="mobile-bottom-nav-item" href="<?=e(url('/cart'))?>" data-mobile-nav-link="cart"><?=uiIcon('shopping-bag')?><span>سبد خرید</span><b class="mobile-bottom-nav-count"><?=cartCount()?></b></a>
-  <button class="mobile-bottom-nav-item" type="button" data-mobile-search-open><?=uiIcon('search')?><span>جستجو</span></button>
   <a class="mobile-bottom-nav-item" href="<?=e(url($accountPath))?>" data-mobile-nav-link="account"><?=uiIcon($accountIcon)?><span><?=e($accountLabel)?></span></a>
 </nav>
 </body></html>

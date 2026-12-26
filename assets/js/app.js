@@ -531,7 +531,6 @@
     const backdrop = document.querySelector('[data-mobile-category-backdrop]');
     const openButton = document.querySelector('[data-mobile-category-open]');
     const closeButton = document.querySelector('[data-mobile-category-close]');
-    const searchButton = document.querySelector('[data-mobile-search-open]');
     const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
 
     function closeCategoryDrawer() {
@@ -570,18 +569,6 @@
       }
     });
 
-    if (searchButton) {
-      searchButton.addEventListener('click', () => {
-        closeCategoryDrawer();
-        const input = document.querySelector('.head-main .search input[type="search"]');
-        if (!input) {
-          window.location.href = searchButton.dataset.searchUrl || '/shop';
-          return;
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        window.setTimeout(() => input.focus({ preventScroll: true }), 280);
-      });
-    }
 
     if (drawer) {
       drawer.addEventListener('click', event => {

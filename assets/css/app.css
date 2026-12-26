@@ -2029,7 +2029,7 @@ body.category-menu-open:before{
   .header .nav { display:none!important; }
   .mobile-bottom-nav {
     position:fixed; right:12px; bottom:calc(10px + env(safe-area-inset-bottom)); left:12px;
-    z-index:1005; display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+    z-index:1005; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
     align-items:stretch; min-height:76px; padding:7px 6px;
     border:1px solid rgba(87,105,78,.12); border-radius:28px;
     background:rgba(255,255,255,.97); box-shadow:0 8px 30px rgba(26,34,25,.17);

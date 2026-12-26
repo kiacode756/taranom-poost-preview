@@ -53,3 +53,6 @@ jobs:
 
       - name: Run desktop product detail layout checks
         run: php tests/product-detail-desktop-layout-static.php
+
+      - name: Run mobile bottom navigation checks
+        run: php tests/mobile-bottom-nav-static.php
